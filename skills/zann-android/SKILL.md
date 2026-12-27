@@ -9,7 +9,9 @@ Router for Kotlin/Android platform work.
 
 Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
 
-Defaults target Android phones and tablets; Wear OS, Android TV, Auto, and desktop form factors differ in lifecycle, input, layout, and APIs and need platform verification before applying these rules. API-level notes in references are Android SDK values; verify them against the module's `minSdk`/`targetSdk` and version catalog before applying.
+Defaults target Android phones and tablets; Wear OS, Android TV, Auto, and desktop form factors differ in lifecycle, input, layout, and APIs and need platform verification before applying these rules. API-level notes in references are Android SDK values; verify them against the module's
+`build.gradle.kts` (`minSdk`/`targetSdk`) and the version catalog (libraries/BOM/AGP/Kotlin) before
+applying.
 
 ## Workflow
 
@@ -46,19 +48,19 @@ Read the listed reference(s) before implementing or reviewing that topic:
 - Keep one source of truth per state; UI state is immutable and flows unidirectionally.
 - ViewModels and repositories own work; composables render state and send events, never construct
   services or perform I/O, DB, or network work.
-- No blocking I/O, database work, network calls, or locks on the main thread.
-- Suspend functions must be written main-safe; suspending alone does not change dispatchers.
-- Never use `GlobalScope` or `runBlocking` in production code; inject dispatchers.
+- No blocking I/O, database work, network calls, or locks on the main thread. Suspend functions must
+  be written main-safe; suspending alone does not change dispatchers. Never use `GlobalScope` or
+  `runBlocking` in production code; inject dispatchers.
 - Never swallow `CancellationException`; rethrow cancellation in broad catches. Avoid `runCatching`
   around suspend calls unless it rethrows cancellation.
 - ViewModels survive configuration changes, not process death; keep only small restorable UI values
   in `SavedStateHandle`/`rememberSaveable` and re-fetch durable data.
 - Compose: hoist state, keep types stable, use stable lazy-list keys, declare `modifier: Modifier =
-  Modifier` once, and launch work from lifecycle-aware effect APIs.
-- No side effects or state mutation in composition.
+  Modifier` once, launch work from lifecycle-aware effect APIs, and never mutate state or run side
+  effects in composition.
 - Accessibility and resources: use `stringResource`/plurals, semantic text styles, 48dp minimum
-  touch targets, font-scale/RTL/TalkBack checks, and edge-to-edge insets.
-- Never hardcode user-visible strings; keep them in resources.
+  touch targets, font-scale/RTL/TalkBack checks, and edge-to-edge insets; never hardcode
+  user-visible strings.
 - Room: export schemas and write explicit migrations; never ship `fallbackToDestructiveMigration()`
   in release.
 - WorkManager is for deferrable guaranteed work with unique names and bounded retries; never label

@@ -17,9 +17,10 @@ and varied window sizes. Treat these as acceptance criteria, not polish.
 - On `targetSdk` 35+ edge-to-edge is enforced: enable it deliberately (`enableEdgeToEdge()` where the
   activity library provides it) and consume system-bar/IME insets; verify behavior against the
   module's `targetSdk` and Compose/activity versions.
-- Use start/end APIs (`paddingStart`/`paddingEnd` or `absolutePadding` in Compose, start/end margin
-  attributes in XML, `Start`/`End` alignment) instead of left/right so RTL mirrors correctly. Test
-  with a pseudo-locale or RTL locale and long translations.
+- Use start/end APIs (`padding(start = ..., end = ...)` in Compose, start/end margin attributes in XML,
+  `Start`/`End` alignment) instead of left/right so RTL mirrors correctly. `absolutePadding` is the
+  direction-agnostic, non-mirroring variant; use it only when intentionally absolute. Test with a
+  pseudo-locale or RTL locale and long translations.
 - Resource names are descriptive snake_case grouped by feature/component; avoid generic names like
   `title` that collide across screens. Keep content descriptions, error messages, and actions in
   resources too.

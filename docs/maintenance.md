@@ -66,9 +66,10 @@ applicable) in `README.md` and the installed template; the installer test fails 
 token is absent from `README.md` or `templates/agent-instructions.md`. Keep each `SKILL.md` linked
 to every `references/*.md` file; the installer test checks that every reference is mentioned in its
 skill's `SKILL.md`, every mentioned reference exists, and reference-to-reference links resolve. The
-installer test treats bare `*.md` tokens inside reference files as reference cross-links (except
-`SKILL.md`, `README.md`, and `AGENTS.md`); keep other file names in code spans or fenced code, or
-use `references/...` paths for real links.
+installer test scans raw text of reference files and treats any bare `*.md` token as a reference
+cross-link; only `SKILL.md`, `README.md`, `AGENTS.md`, and `references/...` paths are exempt. Do
+not mention other `.md` filenames in reference files, even inside code spans; keep real cross-links
+as `references/...` paths.
 
 The canonical ownership sentence appears in README, the installed template, and `zann-ios`,
 `zann-swiftui`, `zann-swift-concurrency`, `zann-android` SKILL.md; `tests/test_install.sh` mirrors

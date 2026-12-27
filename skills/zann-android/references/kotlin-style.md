@@ -1,9 +1,9 @@
 # Kotlin style and language rules
 
 Use 4-space indentation, LF endings, no tabs, and a trailing newline. Line length follows the
-repository's `.editorconfig`/ktlint/detekt/IDE formatter configuration (ktlint commonly configures
-120–140 columns); if no config exists, match neighboring files rather than introducing a new limit.
-Verify enforcement with the project's declared formatter tasks; do not reformat unrelated code.
+repository's `.editorconfig`/ktlint/detekt/IDE formatter configuration; if no config exists, match
+neighboring files rather than introducing a new limit. Verify enforcement with the project's
+declared formatter tasks; do not reformat unrelated code.
 
 ## Naming and declarations
 
@@ -54,11 +54,12 @@ Verify enforcement with the project's declared formatter tasks; do not reformat 
 
 ## Formatting and style examples
 
-Snippets are illustrative app-owned types (`Item`, `loadItems`).
+Snippets are illustrative app-owned types (`Item`, `ItemsApi`, `ItemStore`); `api` is an injected
+`ItemsApi` instance and `Log` is the platform logger.
 
 ```kotlin
 // WRONG: mutable exposed state, force unwrap, broad catch hides cancellation
-class ItemStore {
+class ItemStore(private val api: ItemsApi) {
     var items: MutableList<Item> = mutableListOf()
     suspend fun refresh() {
         try {

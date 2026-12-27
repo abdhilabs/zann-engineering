@@ -52,17 +52,22 @@ only a permission prompt. Keep secrets out of the app and validate everything ex
   unverified store/device checks explicit.
 
 ```kotlin
-// WRONG: API secret in BuildConfig, exported internal receiver, token in logs
+// WRONG: secret in BuildConfig, exported internal receiver, token in logs
 android {
-    buildConfigField("String", "API_KEY", "\"sk_live_example\"")
+    buildConfigField("String", "API_KEY", "\"placeholder-must-never-be-secret\"")
 }
 // AndroidManifest.xml: <receiver android:name=".SyncReceiver" android:exported="true" />
 Log.d("Auth", "token=$token")
 
-// RIGHT: only non-secret endpoints/base URLs vary by flavor, explicit component export,
-// redacted logging that never records tokens/PII or request bodies in release
+// RIGHT: BuildConfig carries only non-secret configuration; components are unexported by default;
+// logs redact tokens/PII and never include request bodies in release
+android {
+    buildConfigField("String", "API_BASE_URL", "\"https://api.example.com\"")
+}
 // AndroidManifest.xml: <receiver android:name=".SyncReceiver" android:exported="false" />
+Log.d("Auth", "login failed: code=$errorCode")
 ```
 
-`SyncReceiver`, `API_KEY`, and `token` above are illustrative app-owned manifest/build/log values;
-secrets belong server-side or in platform-protected storage, never in the build artifact.
+`SyncReceiver`, `API_KEY`, `API_BASE_URL`, `token`, and `errorCode` above are illustrative app-owned
+manifest/build/log values; secrets belong server-side or in platform-protected storage, never in the
+build artifact.

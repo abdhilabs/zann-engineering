@@ -20,7 +20,7 @@ It gives an agent a consistent default for implementation discipline, review, Sw
 I keep these skills linked into my agent's skills directory and use them as my default baseline:
 
 1. Start with `zann-coding` and `zann-workflow` to choose the implementation, bug-fix, or review loop.
-2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, and coroutine/Flow rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
+2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
 3. Finish with `zann-review` on the diff, keeping evidence and verification limits explicit.
 
 Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
