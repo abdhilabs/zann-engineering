@@ -1,8 +1,9 @@
 # Kotlin style and language rules
 
-Formatting defaults: 4-space indentation, LF endings, no tabs, a trailing newline, and a maximum
-line width of 160 display columns. If the repository has ktlint/detekt/IDE formatter settings, those
-win; let the formatter resolve mechanical formatting and review behavior instead.
+Use 4-space indentation, LF endings, no tabs, and a trailing newline. Line length follows the
+repository's `.editorconfig`/ktlint/detekt/IDE formatter configuration (ktlint commonly configures
+120–140 columns); if no config exists, match neighboring files rather than introducing a new limit.
+Verify enforcement with the project's declared formatter tasks; do not reformat unrelated code.
 
 ## Naming and declarations
 
@@ -31,6 +32,9 @@ win; let the formatter resolve mechanical formatting and review behavior instead
   `when` without a silent `else` when the compiler can enforce it.
 - Use `require`/`check` for programmer errors and exceptions for recoverable I/O/network/domain
   failures. Do not use exceptions for normal control flow.
+- Use a project-owned sealed result/error type (or the repository's established error contract) for
+  recoverable outcomes; do not default to Kotlin `Result<T>` for every function unless the project
+  already treats it as its public error contract.
 - Never catch broad `Exception`/`Throwable` without a reason and recovery path. In suspending code
   always reset/rethrow `CancellationException` (see `references/coroutines-and-flow.md`).
 - Prefer early returns/guard-style checks and simple `if` expressions over deeply nested branches.
@@ -65,20 +69,25 @@ class ItemStore {
     }
 }
 
-// RIGHT: read-only state, explicit error handling, cancellation preserved
+// RIGHT: read-only state, explicit sealed error contract, cancellation preserved
+sealed interface RefreshResult {
+    data class Success(val items: List<Item>) : RefreshResult
+    data class Failure(val error: IOException) : RefreshResult
+}
+
 class ItemStore(private val api: ItemsApi) {
     private val _items = MutableStateFlow<List<Item>>(emptyList())
     val items: StateFlow<List<Item>> = _items.asStateFlow()
 
-    suspend fun refresh(): Result<List<Item>> =
+    suspend fun refresh(): RefreshResult =
         try {
             val fresh = api.load()
             _items.value = fresh
-            Result.success(fresh)
+            RefreshResult.Success(fresh)
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (error: IOException) {
-            Result.failure(error)
+            RefreshResult.Failure(error)
         }
 }
 ```

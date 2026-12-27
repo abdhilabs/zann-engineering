@@ -7,13 +7,13 @@ description: Use when writing, reviewing, or fixing Android code.
 
 Router for Kotlin/Android platform work.
 
-Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, and coroutine/Flow technique.
+Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
 
-Defaults target Android phones and tablets; Wear OS, Android TV, Auto, and desktop form factors differ in lifecycle, input, layout, and APIs and need platform verification before applying these rules. Version numbers in references are Android API/SDK values unless stated; verify the corresponding library, Android Gradle Plugin (AGP), Kotlin, and Compose BOM availability and supply the same gate/fallback.
+Defaults target Android phones and tablets; Wear OS, Android TV, Auto, and desktop form factors differ in lifecycle, input, layout, and APIs and need platform verification before applying these rules. API-level notes in references are Android SDK values; verify them against the module's `minSdk`/`targetSdk` and version catalog before applying.
 
 ## Workflow
 
-1. Read the module's Gradle files and version catalog first: `minSdk`/`compileSdk`/`targetSdk`, AGP, Kotlin, Compose BOM/compiler setup, BuildConfig/flavors, and existing lint/ktlint/detekt configuration. If unknown, ask/read — do not guess.
+1. Read the module's Gradle setup first: `settings.gradle.kts`, root/module `build.gradle.kts`, and `gradle/libs.versions.toml` when present; record `minSdk`/`compileSdk`/`targetSdk`, AGP, Kotlin, Compose BOM/compiler plugin, BuildConfig/flavors, and lint/ktlint/detekt configuration. If unknown, ask/read — do not guess.
 2. Apply the target repository's architecture and the ownership decision from `zann-architecture`; preserve existing DI, navigation, and module conventions.
 3. State the exact gap or requirement; choose the smallest correct change that preserves behavior.
 4. Read only the task-routed reference below; where present, use its WRONG/RIGHT examples to shape the change.
@@ -37,33 +37,36 @@ Read the listed reference(s) before implementing or reviewing that topic:
 
 ## Non-negotiable rules
 
-- Never guess SDK/AGP/Kotlin/Compose versions; APIs newer than `minSdk` need `@RequiresApi`/version
-  checks and a fallback, never an unguarded call. Runtime permission and background limits vary by
-  API level — verify against the module's target SDK.
-- Keep one source of truth per state; UI state is immutable and flows unidirectionally. ViewModels
-  and repositories own work; composables render state and send events, never construct services or
-  perform I/O/DB/network work.
-- Main safety: no blocking I/O, database work, network calls, or locks on the main thread. Suspend
-  functions are main-safe by design; switch to `Dispatchers.IO`/`Dispatchers.Default` internally.
-  Never use `GlobalScope` or `runBlocking` in production code; inject dispatchers.
-- Never swallow `CancellationException`. Avoid `runCatching` around suspend calls unless it
-  rethrows cancellation; model recoverable errors explicitly in the layer that owns recovery.
-- ViewModels survive configuration changes, not process death. Store only small restorable UI
-  state in `SavedStateHandle`/`rememberSaveable`; re-fetch durable data through the data layer.
-- Compose: hoist state, keep types stable, use stable keys in lazy lists, declare `modifier:
-  Modifier = Modifier` once, and launch work from lifecycle-aware effect APIs. No side effects or
-  state mutation in composition.
-- Accessibility and resources are acceptance criteria: `stringResource`/plurals, semantic text
-  styles, 48dp minimum touch targets, font-scale/RTL/TalkBack checks, edge-to-edge insets, and no
-  hardcoded user-visible strings.
-- Persistence and background work are explicit contracts: Room schema migrations and no destructive
-  fallback in release; WorkManager for deferrable guaranteed work with unique names and bounded
-  retries; never label queued work as confirmed.
-- Security: no secrets in APK resources/BuildConfig/logs; explicit `android:exported`; validate
-  intents/deep links; immutable `PendingIntent`s; no cleartext in release; back up only deliberate
-  data.
-- Measure before optimizing; emulator/debug results are not device/performance proof. Report what
-  was verified and what remains unverified.
+- Never guess SDK, AGP, Kotlin, Compose BOM, or formatter versions; read the Gradle files and version
+  catalog first.
+- APIs newer than `minSdk` need `@RequiresApi`/version checks and a fallback; never issue an
+  unguarded call.
+- Runtime permission, background, and edge-to-edge behavior varies by `targetSdk`; verify against
+  the module's declared target before relying on it.
+- Keep one source of truth per state; UI state is immutable and flows unidirectionally.
+- ViewModels and repositories own work; composables render state and send events, never construct
+  services or perform I/O, DB, or network work.
+- No blocking I/O, database work, network calls, or locks on the main thread.
+- Suspend functions must be written main-safe; suspending alone does not change dispatchers.
+- Never use `GlobalScope` or `runBlocking` in production code; inject dispatchers.
+- Never swallow `CancellationException`; rethrow cancellation in broad catches. Avoid `runCatching`
+  around suspend calls unless it rethrows cancellation.
+- ViewModels survive configuration changes, not process death; keep only small restorable UI values
+  in `SavedStateHandle`/`rememberSaveable` and re-fetch durable data.
+- Compose: hoist state, keep types stable, use stable lazy-list keys, declare `modifier: Modifier =
+  Modifier` once, and launch work from lifecycle-aware effect APIs.
+- No side effects or state mutation in composition.
+- Accessibility and resources: use `stringResource`/plurals, semantic text styles, 48dp minimum
+  touch targets, font-scale/RTL/TalkBack checks, and edge-to-edge insets.
+- Never hardcode user-visible strings; keep them in resources.
+- Room: export schemas and write explicit migrations; never ship `fallbackToDestructiveMigration()`
+  in release.
+- WorkManager is for deferrable guaranteed work with unique names and bounded retries; never label
+  queued work as confirmed.
+- Security: no secrets in APK resources, `BuildConfig`, or logs; declare `android:exported`
+  explicitly; validate intents/deep links; use immutable `PendingIntent`s; no cleartext in release;
+  back up only deliberate data.
+- Measure before optimizing; emulator/debug results are not device/performance proof.
 
 ## Before reporting done
 

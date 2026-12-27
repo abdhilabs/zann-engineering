@@ -38,10 +38,15 @@ may arrive during cold start.
   the navigation library version). Keep route arguments small ids/values; obtain destination
   dependencies from DI/owner.
 - Keep navigation controllers/back stack at the UI/app layer, not inside domain/repository code.
-  Events that navigate should be modeled as consumed state/events so recomposition or a temporary
-  stopped collector does not lose or repeat navigation.
+- One-shot navigation/snackbar events must survive recomposition and configuration changes: model
+  them as state or consumed messages (or the repository's established event pattern), not as a
+  zero-replay `SharedFlow` that may have no active collector when the event fires.
 - Deep links/intents are untrusted input: parse, allow-list, and validate ids/paths before mutating
   navigation state; check authentication/authorization before revealing protected destinations.
+- Handle back explicitly: use `BackHandler`/`OnBackPressedDispatcher` with the correct lifecycle
+  owner, keep back decisions out of ViewModels, and verify nested navigation/cancel flows against
+  the project's activity/compose versions. Support predictive back only where the target SDK and
+  navigation stack do; test back/gesture behavior rather than assuming.
 - Define behavior for links arriving cold, during login, or inside an existing flow (replace,
   append, or reset the back stack) and test restoration after process death. Persist only what is
   needed to restore; avoid keeping tokens/sensitive query values in saved state.
@@ -65,18 +70,26 @@ class DetailViewModel(activity: Activity) : ViewModel() {
     fun open(link: Uri) { selectedId = link.getQueryParameter("id")?.toLong() ?: 0 }
 }
 
-// RIGHT: small saved state, app-scoped dependency, validated input
+// RIGHT: small saved state, app-scoped dependency, auth + allow-list validation
 class DetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val repository: DetailRepository,
 ) : ViewModel() {
     val selectedId: StateFlow<Long?> = savedStateHandle.getStateFlow("selectedId", null)
-    fun open(link: Uri) {
+
+    fun open(link: Uri, session: Session) {
+        if (!session.isAuthorized) return // queue the route or show login, then retry
+        if (link.host?.lowercase() !in allowedHosts) return
+        if (link.pathSegments.firstOrNull() != "detail") return
         val id = link.getQueryParameter("id")?.toLongOrNull() ?: return
         if (id > 0) savedStateHandle["selectedId"] = id
+    }
+
+    private companion object {
+        val allowedHosts = setOf("app.example.com")
     }
 }
 ```
 
-`DetailRepository`, `DetailViewModel`, and route validation are illustrative; use the project's
-navigation/DI libraries and validation rules.
+`DetailRepository`, `DetailViewModel`, `Session`, and `allowedHosts` are illustrative; use the
+project's navigation/DI libraries, authenticated route policy, and validation rules.

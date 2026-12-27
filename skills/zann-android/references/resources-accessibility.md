@@ -11,9 +11,15 @@ and varied window sizes. Treat these as acceptance criteria, not polish.
 - Use `<plurals>` for counts and locale-aware formatters (`NumberFormat`, `DateFormat`/java.time
   formatters with locale) rather than manual separators/date math. Keep formatting near the UI/
   presentation layer; domain models hold typed values.
-- Use start/end margins/padding (`MarginStart`/`MarginEnd`, `paddingStart`/`paddingEnd`,
-  `Start`/`End` alignment) instead of left/right so RTL mirrors correctly. Test with a pseudo-locale
-  or RTL locale and long translations.
+- If `minSdk` is below 26 and code uses `java.time`, verify the module enables core library
+  desugaring (`isCoreLibraryDesugaringEnabled` plus the declared desugar dependency) before relying
+  on those APIs; otherwise use the project's supported date/time API.
+- On `targetSdk` 35+ edge-to-edge is enforced: enable it deliberately (`enableEdgeToEdge()` where the
+  activity library provides it) and consume system-bar/IME insets; verify behavior against the
+  module's `targetSdk` and Compose/activity versions.
+- Use start/end APIs (`paddingStart`/`paddingEnd` or `absolutePadding` in Compose, start/end margin
+  attributes in XML, `Start`/`End` alignment) instead of left/right so RTL mirrors correctly. Test
+  with a pseudo-locale or RTL locale and long translations.
 - Resource names are descriptive snake_case grouped by feature/component; avoid generic names like
   `title` that collide across screens. Keep content descriptions, error messages, and actions in
   resources too.

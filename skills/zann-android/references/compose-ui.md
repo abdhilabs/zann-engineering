@@ -15,8 +15,10 @@ sends events upward. Composable functions stay pure and cheap; effects have owne
 - Compose collects `StateFlow` with `collectAsStateWithLifecycle()` at the screen root (requires the
   lifecycle-runtime-compose dependency; verify it exists). View-local derived state uses
   `derivedStateOf` when inputs change frequently; do not mirror a ViewModel state in `remember`.
-- `rememberSaveable` is for small UI values that must survive configuration change/process death;
-  it is not a database. Use stable keys (`key = { item.id }`) with `remember`/`rememberSaveable`.
+- `rememberSaveable` is for small UI values that must survive configuration change/process death,
+  not a database. `remember(key1 = ...)`/`rememberSaveable` take input values, not a `key = { ... }`
+  lambda. For lazy lists, give rows stable domain keys via `items(items, key = { it.id })` (and
+  `contentType` where shapes differ); never use index/random keys for mutable lists.
 - Do not construct services, repositories, or `Context`-holding singletons inside composables.
   Accept dependencies or the already-created ViewModel/state.
 
@@ -26,8 +28,9 @@ sends events upward. Composable functions stay pure and cheap; effects have owne
   and applies it once to the root. Do not apply incoming modifiers to an inner child or multiple
   times.
 - Modifier order is semantic. `padding` before `background` gives background inside padding;
-  `clip` before `background` clips the background; `clickable` after padding makes the padded area
-  interactive. Prefer `padding`/`size`/`fillMax*` for layout; avoid `offset` for static layout.
+  `clip` before `background` clips the background. `clickable` before `padding` makes the padded
+  area interactive, while `padding` before `clickable` leaves the padding outside the clickable
+  area. Prefer `padding`/`size`/`fillMax*` for layout; avoid `offset` for static layout.
 - Use `Column`/`Row`/`Box`, `ConstraintLayout`-style constraints only when truly needed, and
   `WindowSizeClass`/adaptive layouts for large screens/foldables. Avoid hardcoded screen sizes and
   fixed orientations.
@@ -58,9 +61,9 @@ sends events upward. Composable functions stay pure and cheap; effects have owne
 - Do not call suspend functions or mutate state directly in composition. `LaunchedEffect` runs
   after composition; it cancels when keys change/leave composition. For ViewModel work use
   `viewModelScope`.
-- One-shot navigation/snackbar events should be modeled so they are not lost on recomposition or
-  config change (state or consumed-event pattern); avoid relying on a `SharedFlow` collector that
-  may not be subscribed.
+- One-shot navigation/snackbar events must survive recomposition and configuration changes; the
+  event contract is owned by `references/lifecycle-and-navigation.md`. Do not rely on a
+  `SharedFlow` collector that may not be subscribed.
 - Hoist callbacks as lambdas; remember lambdas only when identity matters for stability/equality.
 
 ## Navigation, previews, and checks
@@ -77,7 +80,7 @@ sends events upward. Composable functions stay pure and cheap; effects have owne
 ```kotlin
 // WRONG: state mutation inside composition, unstable key, hardcoded strings/colors
 @Composable
-fun Row(item: Item) {
+fun ItemRow(item: Item) {
     val label = DateFormat.getDateInstance().format(item.date) // work in every row
     Text(label, modifier = Modifier.clickable { item.selected = true })
 }

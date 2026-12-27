@@ -65,7 +65,10 @@ When adding or removing a `skills/*/` directory, update the skill bullets (and U
 applicable) in `README.md` and the installed template; the installer test fails if a skill name
 token is absent from `README.md` or `templates/agent-instructions.md`. Keep each `SKILL.md` linked
 to every `references/*.md` file; the installer test checks that every reference is mentioned in its
-skill's `SKILL.md`, every mentioned reference exists, and reference-to-reference links resolve.
+skill's `SKILL.md`, every mentioned reference exists, and reference-to-reference links resolve. The
+installer test treats bare `*.md` tokens inside reference files as reference cross-links (except
+`SKILL.md`, `README.md`, and `AGENTS.md`); keep other file names in code spans or fenced code, or
+use `references/...` paths for real links.
 
 The canonical ownership sentence appears in README, the installed template, and `zann-ios`,
 `zann-swiftui`, `zann-swift-concurrency`, `zann-android` SKILL.md; `tests/test_install.sh` mirrors

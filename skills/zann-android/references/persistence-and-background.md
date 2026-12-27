@@ -41,6 +41,10 @@ storage, network, and background execution mechanics.
 - WorkManager is for deferrable work that must survive process death/reboot and honor constraints
   (network, charging, battery). It is not a replacement for immediate UI/background-thread work and
   not for exact timing.
+- Use expedited work (`setExpedited`/quota policy where supported) only for short, important tasks
+  and verify API-level quotas. For long-running work use WorkManager foreground info/`setForeground`
+  with the correct `foregroundServiceType` and declared permissions (required for API 34+/Android 14
+  foreground service types); never start arbitrary background services.
 - Use a unique work name/policy for sync that must not duplicate, return `Result.retry()` only for
   retryable failures with bounded backoff, and map permanent failures to `Result.failure()` while
   recording user-visible state. `CoroutineWorker` uses a bounded coroutine scope; respect
@@ -65,6 +69,17 @@ fun save(item: Item) = db.itemDao().insert(item)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun itemDao(): ItemDao
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE items ADD COLUMN note TEXT NOT NULL DEFAULT ''")
+    }
+}
+
+val db = Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, "app.db")
+    .addMigrations(MIGRATION_2_3)
+    .build()
+
 @Dao
 interface ItemDao {
     @Upsert
@@ -72,5 +87,5 @@ interface ItemDao {
 }
 ```
 
-`AppDatabase`, `ItemDao`, and `ItemEntity` are illustrative; keep Room setup in the data/DI layer
-and migrations covered by tests.
+`AppDatabase`, `ItemDao`, `ItemEntity`, and `MIGRATION_2_3` are illustrative; keep Room setup in the
+data/DI layer and migrations covered by tests.

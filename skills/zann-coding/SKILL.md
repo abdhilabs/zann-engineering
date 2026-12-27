@@ -12,5 +12,6 @@ description: Use when implementing or changing code.
 5. Implement the smallest correct change.
 6. Run focused verification, then the relevant build or full suite.
 7. Run `git diff --check` and report changed files, evidence, residual risk, and next step.
+8. Commit follow-up changes as a new commit. Never amend an existing commit; force-push or history rewrite only when the user explicitly asks for it.
 
 Do not invent protocols, layers, bridges, conversions, APIs, or test results.

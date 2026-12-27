@@ -15,7 +15,10 @@ that identifies the bottleneck, fix it, then re-measure the same scenario.
   `trace("section")`/perfetto SDK if already present; do not add heavy tracing dependencies casually.
 - For Compose jank/recomposition: use Layout Inspector with recomposition counts, check unstable
   parameters/collections, read state in the right phase, defer state reads with lambdas where
-  needed, and keep lazy list items cheap. Do not guess; compare before/after measurements.
+  needed, and keep lazy list items cheap. Use `@Immutable`/`@Stable` only when the contract is
+  genuinely true (immutable data classes/collections) and consult the Compose compiler's stability
+  reports/configuration to fix unstable parameters rather than annotating blindly. Do not guess;
+  compare before/after measurements.
 - Measure startup as time to useful content, not just first frame. Identify startup work: DI graph
   cost, synchronous disk reads, eager init, heavy initial network calls, and large resources. Move
   deferrable work off the critical path and kick it off lazily when the screen needs it.

@@ -25,9 +25,11 @@ launch work from nowhere and never block the main thread.
 - Cancellation is cooperative: check `isActive`/call `ensureActive()` in long loops, rethrow
   `CancellationException`, and never swallow it in broad catches or `runCatching` (which catches
   cancellation unless you rethrow it).
-- Use `withTimeout`/`withTimeoutOrNull` for bounded waits; pass a `Clock`/timeout policy where tests
-  need determinism. Cleanup belongs in `finally`; use `withContext(NonCancellable)` only for short
-  cleanup that must run while cancelling, never for general I/O.
+- Use `withTimeout`/`withTimeoutOrNull` for bounded waits; `withTimeout` uses the coroutine's
+  delay/clock, so tests using `runTest` advance virtual time without a `Clock` parameter on
+  `withTimeout`. Keep production timeouts short enough and handle the null/timeout result.
+- Cleanup belongs in `finally`; use `withContext(NonCancellable)` only for short cleanup that must
+  run while cancelling, never for general I/O.
 - Callback bridges with `suspendCancellableCoroutine`: guard one-shot resumption with an atomic/lock
   flag, resume with success/failure on every path, and register `invokeOnCancellation` so the
   underlying callback is removed. Test cancel-before-install and double-callback paths.
@@ -52,9 +54,8 @@ launch work from nowhere and never block the main thread.
   subscriber tracking and cleanup in `onCompletion`/`onTermination`-equivalent.
 - Use `combine`, `flatMapLatest`, `debounce`, `distinctUntilChanged` deliberately; search/query
   pipelines should cancel superseded requests with `flatMapLatest` and avoid stale results.
-- Events (snackbar/navigation): a `SharedFlow` with zero replay drops events when no collector is
-  active; model one-shot UI effects as state or a consumed message so config change/process death
-  behaves predictably.
+- Do not use `SharedFlow` as a fire-and-forget event bus; one-shot UI event semantics live in
+  `references/lifecycle-and-navigation.md`.
 
 ## Error modeling
 

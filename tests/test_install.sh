@@ -117,7 +117,8 @@ canonical = (
     "`zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, "
     "layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task "
     "lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, "
-    "lifecycle, and coroutine/Flow technique."
+    "lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, "
+    "security, and performance technique."
 )
 for path in [
     root / "README.md",
