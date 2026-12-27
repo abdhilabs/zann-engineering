@@ -68,10 +68,17 @@ to every `references/*.md` file; the installer test checks that every reference 
 skill's `SKILL.md`, every mentioned reference exists, and reference-to-reference links resolve.
 
 The canonical ownership sentence appears in README, the installed template, and `zann-ios`,
-`zann-swiftui`, `zann-swift-concurrency` SKILL.md; `tests/test_install.sh` mirrors that sentence as
-a constant, so update all six places together (five documents plus the test constant). Structural
-tests do not judge semantic consistency; review skill/reference prose manually against these rules
-during maintenance.
+`zann-swiftui`, `zann-swift-concurrency`, `zann-android` SKILL.md; `tests/test_install.sh` mirrors
+that sentence as a constant, so update all seven places together (six documents plus the test
+constant). Structural tests do not judge semantic consistency; review skill/reference prose manually
+against these rules during maintenance.
+
+## Android reference skill
+
+`skills/zann-android/` is a router with focused `references/*.md` files covering Kotlin style,
+Compose UI and state, coroutines/Flow, lifecycle/navigation, persistence/background work,
+resources/accessibility, testing/tooling, security/release, and performance. It follows the same
+router/reference and canonical-ownership checks as the SwiftUI and concurrency skills.
 
 ## Verification
 

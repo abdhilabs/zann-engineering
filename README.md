@@ -13,16 +13,17 @@ It gives an agent a consistent default for implementation discipline, review, Sw
 - `zann-architecture` — architecture working standard with references for MVVM + Clean Architecture, TCA (iOS), MVI + Clean Architecture, networking, and sockets/WebSockets.
 - `zann-swiftui` — SwiftUI working standard: state mechanics/environment, composition/layout, navigation, lists/images/performance, animation/accessibility, availability, charts, macOS windowing, documents/WebKit, Liquid Glass, profiling, large displays, and localization.
 - `zann-swift-concurrency` — Swift Concurrency working standard: isolation/actors, Sendable boundaries, tasks/cancellation, streams/continuations, testing, and Swift 6 migration.
+- `zann-android` — Kotlin/Android working standard: Kotlin style, Compose UI/state, coroutines/Flow, lifecycle/navigation, persistence/background work, accessibility/resources, testing/tooling, security/release, and performance.
 
 ## Daily workflow
 
 I keep these skills linked into my agent's skills directory and use them as my default baseline:
 
 1. Start with `zann-coding` and `zann-workflow` to choose the implementation, bug-fix, or review loop.
-2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
+2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, and coroutine/Flow rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
 3. Finish with `zann-review` on the diff, keeping evidence and verification limits explicit.
 
-Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics.
+Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, and coroutine/Flow technique.
 
 ## Install
 
@@ -83,6 +84,7 @@ skills/                          agent skills (SKILL.md plus references/, rules/
   zann-architecture/             MVVM, TCA, MVI, networking, and sockets references
   zann-swiftui/                  SwiftUI reference set
   zann-swift-concurrency/        Swift concurrency reference set
+  zann-android/                  Kotlin/Android reference set
 setup/install.sh                 installer and AGENTS.md integration
 templates/agent-instructions.md  managed repository instruction block
 tests/test_install.sh            installer end-to-end test

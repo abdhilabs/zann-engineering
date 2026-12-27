@@ -30,9 +30,10 @@ Pattern guides:
 - Splitting modules or defining micro feature boundaries.
 - Reviewing a change that crosses layers or changes a stored-data, sync, or provider contract.
 
-Platform-specific style, rules, and tooling live in the platform skill (`zann-ios` for
-Swift/iOS). When a platform skill is not installed, follow the target repository's own platform
-conventions. This skill is the entry point for the architecture guides above.
+Platform-specific style, rules, and tooling live in the platform skills (`zann-ios` for Swift/iOS
+and `zann-android` for Kotlin/Android). When a platform skill is not installed, follow the target
+repository's own platform conventions. This skill is the entry point for the architecture guides
+above.
 
 The target repository's own architecture, tooling, and conventions win where they exist. Record
 what applies in the project's `AGENTS.md`.

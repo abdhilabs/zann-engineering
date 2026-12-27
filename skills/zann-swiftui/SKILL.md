@@ -10,7 +10,8 @@ Router for SwiftUI framework work.
 Target repository conventions and `zann-architecture` own architecture and state ownership;
 `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout,
 and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and
-cancellation semantics.
+cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, and
+coroutine/Flow technique.
 
 Defaults target iOS/macOS; watchOS/tvOS/visionOS layout, controls, and availability differ and need
 platform verification before applying these rules. Availability numbers in references are iOS

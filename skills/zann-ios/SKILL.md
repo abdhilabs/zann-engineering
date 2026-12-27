@@ -136,7 +136,7 @@ else {
 - Avoid `@unchecked Sendable`; conform properly, or use `@preconcurrency import` for modules not yet updated [`unchecked-sendable`]. If it is genuinely unavoidable, add an explicit safety justification comment, the rule's lint suppression (`no_unchecked_sendable`), and a follow-up plan to remove it; never silence a concurrency diagnostic merely to make a migration look finished. For all concurrency escape hatches, `zann-swift-concurrency` owns the required invariant/suppression/removal-plan rules.
 - Let the compiler synthesize `Equatable` when all properties are compared [`redundant-equatable-implementation`].
 
-Concurrency and SwiftUI architecture: Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics.
+Concurrency and SwiftUI architecture: Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, and coroutine/Flow technique.
 
 ## Patterns and organization
 

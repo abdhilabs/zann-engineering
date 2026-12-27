@@ -116,7 +116,8 @@ canonical = (
     "Target repository conventions and `zann-architecture` own architecture and state ownership; "
     "`zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, "
     "layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task "
-    "lifetime, and cancellation semantics."
+    "lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, "
+    "lifecycle, and coroutine/Flow technique."
 )
 for path in [
     root / "README.md",
@@ -124,6 +125,7 @@ for path in [
     root / "skills" / "zann-ios" / "SKILL.md",
     root / "skills" / "zann-swiftui" / "SKILL.md",
     root / "skills" / "zann-swift-concurrency" / "SKILL.md",
+    root / "skills" / "zann-android" / "SKILL.md",
 ]:
     if canonical not in " ".join(path.read_text(encoding="utf-8").split()):
         raise SystemExit(
