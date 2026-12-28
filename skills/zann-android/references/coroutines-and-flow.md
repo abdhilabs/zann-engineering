@@ -25,9 +25,10 @@ launch work from nowhere and never block the main thread.
 - Cancellation is cooperative: check `isActive`/call `ensureActive()` in long loops, rethrow
   `CancellationException`, and never swallow it in broad catches or `runCatching` (which catches
   cancellation unless you rethrow it).
-- Use `withTimeout`/`withTimeoutOrNull` for bounded waits; `withTimeout` uses the coroutine's
-  delay/clock, so tests using `runTest` advance virtual time without a `Clock` parameter on
-  `withTimeout`. Keep production timeouts short enough and handle the null/timeout result.
+- Use `withTimeout`/`withTimeoutOrNull` for bounded waits; `withTimeout` throws
+  `TimeoutCancellationException` on expiry, while only `withTimeoutOrNull` returns null.
+  `withTimeout` uses the coroutine's delay/clock, so tests using `runTest` advance virtual time
+  without a `Clock` parameter. Keep production timeouts short enough and handle the result/exception.
 - Cleanup belongs in `finally`; use `withContext(NonCancellable)` only for short cleanup that must
   run while cancelling, never for general I/O.
 - Callback bridges with `suspendCancellableCoroutine`: guard one-shot resumption with an atomic/lock
@@ -49,9 +50,10 @@ launch work from nowhere and never block the main thread.
   in ways that violate Flow's context-preservation rule. Use `catch` for upstream exceptions;
   downstream exceptions are handled at the collector. Never let cancellation be replaced by an
   error value.
-- `callbackFlow`/`channelFlow` must `awaitClose`/close and remove listeners; bound buffers,
-  handle `onBufferOverflow`, and make producer cancellation cooperative. Realtime fan-out needs
-  subscriber tracking and cleanup in `onCompletion`/`onTermination`-equivalent.
+- `callbackFlow`/`channelFlow` must `awaitClose`/close and remove listeners; bound channel capacity
+  via `buffer`/`Channel` capacity and set `onBufferOverflow` on the `Channel`/`MutableSharedFlow`
+  (not as a `callbackFlow` parameter), and make producer cancellation cooperative. Realtime
+  fan-out needs subscriber tracking and cleanup in `onCompletion`/`onTermination`-equivalent.
 - Use `combine`, `flatMapLatest`, `debounce`, `distinctUntilChanged` deliberately; search/query
   pipelines should cancel superseded requests with `flatMapLatest` and avoid stale results.
 - Do not use `SharedFlow` as a fire-and-forget event bus; one-shot UI event semantics live in

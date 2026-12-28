@@ -208,9 +208,10 @@ boundaries in every case.
   loading, content, empty, failure, retry, cancellation, request replacement, and stale-result
   suppression.
 - On Kotlin use `kotlinx-coroutines-test` (`runTest`, one shared `TestCoroutineScheduler`,
-  injected test dispatchers, `advanceUntilIdle`/`runCurrent`/virtual time) and Turbine for Flow
-  assertions (consume the initial `StateFlow` value; do not use sleeps). On Swift use async
-  expectations/Swift Testing with injected test doubles and a controllable clock.
+  injected test dispatchers, `advanceUntilIdle`/`runCurrent`/virtual time) and the project's
+  existing Flow assertion helper (use Turbine only if the project already includes it; consume the
+  initial `StateFlow` value, do not use sleeps). On Swift use async expectations/Swift Testing with
+  injected test doubles and a controllable clock.
 - Test saved-state restoration by rebuilding the state owner from saved keys and verifying
   reconstruction/reload; test repository mapping and migrations at the Data boundary.
 - Add UI tests only for critical rendering and action wiring; do not duplicate ViewModel/domain

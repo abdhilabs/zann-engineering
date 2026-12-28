@@ -58,17 +58,20 @@ and varied window sizes. Treat these as acceptance criteria, not polish.
   content with long labels and error text.
 
 ```kotlin
-// WRONG: hardcoded string/color, fixed height clipping large text, icon-only unlabeled button
-Row(modifier = Modifier.height(40.dp)) {
+// WRONG: hardcoded color, fixed 40dp target, icon-only button with no accessible label
+IconButton(onClick = onDelete, modifier = Modifier.size(40.dp)) {
     Icon(Icons.Default.Delete, contentDescription = null, tint = Color.Red)
-    Text("Delete item")
 }
 
-// RIGHT: resources, semantic style, flexible height, full-row target, accessible label
+// RIGHT: resources, semantic style, 48dp+ row target, explicit button role and action label
 Row(
     modifier = Modifier
         .fillMaxWidth()
-        .clickable(onClick = onDelete)
+        .clickable(
+            onClickLabel = stringResource(R.string.delete_item),
+            role = Role.Button,
+            onClick = onDelete,
+        )
         .padding(horizontal = 16.dp, vertical = 12.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {

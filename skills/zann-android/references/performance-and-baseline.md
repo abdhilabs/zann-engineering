@@ -62,7 +62,7 @@ class App : Application() {
 
 @Composable
 fun Screen(models: List<ItemRowModel>) { // formatted in production code/store, stable model
-    Text(text = stringResource(R.string.items_count, models.size))
+    Text(text = pluralStringResource(R.plurals.items_count, models.size, models.size))
 }
 
 suspend fun loadConfig(filesDir: File): Config =

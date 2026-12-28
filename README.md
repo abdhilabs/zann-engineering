@@ -2,7 +2,7 @@
 
 Zann is my personal coding-agent working standard — the set of skills I load every day for coding, reviewing, and architecture work across repositories.
 
-It gives an agent a consistent default for implementation discipline, review, Swift/Apple-platform practice, SwiftUI, Swift concurrency, and architecture when the target repository does not define its own. Repository-specific rules and conventions always take precedence.
+It gives an agent a consistent default for implementation discipline, review, Swift/Apple-platform practice, Kotlin/Android practice, SwiftUI, Swift concurrency, and architecture when the target repository does not define its own. Repository-specific rules and conventions always take precedence.
 
 ## Skills
 

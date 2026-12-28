@@ -19,7 +19,7 @@ declared formatter tasks; do not reformat unrelated code.
   `private` for implementation types, public only for actual API. Keep constructors and
   dependencies injected rather than reached through singletons/globals.
 - Use default parameter values instead of overload chains. Avoid `lateinit` except where a
-  framework format requires it; prefer nullable-with-invariant or constructor injection.
+  framework pattern requires it; prefer nullable-with-invariant or constructor injection.
 - Top-level declarations are for cohesive extensions/constants, not global mutable state or a
   junk-drawer utils file. Prefer members on the owning type or `object`/extension files with a
   narrow purpose.

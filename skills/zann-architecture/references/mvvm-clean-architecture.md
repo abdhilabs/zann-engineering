@@ -4,8 +4,8 @@ This is the MVVM + Clean Architecture working standard for application work in a
 It is part of the working standard carried into a project, not a framework a project has to
 adopt: use it when a repository has no established architecture, and let the target repository's
 own architecture, tooling, and conventions win where they already exist. Platform style, runtime
-APIs, and tooling follow the platform skill (`zann-ios` for Swift/iOS) and the target
-repository's own platform conventions.
+APIs, and tooling follow the platform skills (`zann-ios` for Swift/iOS and `zann-android` for
+Kotlin/Android) and the target repository's own platform conventions.
 
 Record what applies in the project's `AGENTS.md`: the layers actually present, the state owner
 for each flow, the persistence promise, and the verification commands. Do not copy folders that a
@@ -415,5 +415,5 @@ alternatives, consequences, and the condition that would reopen the decision.
 
 Follow the target repository's linter/formatter configuration (SwiftLint/SwiftFormat on iOS,
 ktlint/detekt on Android). Where the repository has no formatter policy, the platform skill's
-rules apply (`zann-ios` for Swift); when no platform skill is installed, follow the repository's
-own conventions.
+rules apply (`zann-ios` for Swift, `zann-android` for Kotlin/Android); when no platform skill is
+installed, follow the repository's own conventions.

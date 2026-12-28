@@ -15,7 +15,7 @@ applying.
 
 ## Workflow
 
-1. Read the module's Gradle setup first: `settings.gradle.kts`, root/module `build.gradle.kts`, and `gradle/libs.versions.toml` when present; record `minSdk`/`compileSdk`/`targetSdk`, AGP, Kotlin, Compose BOM/compiler plugin, BuildConfig/flavors, and lint/ktlint/detekt configuration. If unknown, ask/read — do not guess.
+1. Read the module's Gradle setup first: `settings.gradle.kts`/`settings.gradle`, root/module `build.gradle.kts`/`build.gradle`, and `gradle/libs.versions.toml` when present; record `minSdk`/`compileSdk`/`targetSdk`, AGP, Kotlin, Compose BOM/compiler plugin, BuildConfig/flavors, and lint/ktlint/detekt configuration. If unknown, ask/read — do not guess.
 2. Apply the target repository's architecture and the ownership decision from `zann-architecture`; preserve existing DI, navigation, and module conventions.
 3. State the exact gap or requirement; choose the smallest correct change that preserves behavior.
 4. Read only the task-routed reference below; where present, use its WRONG/RIGHT examples to shape the change.
@@ -56,8 +56,8 @@ Read the listed reference(s) before implementing or reviewing that topic:
 - ViewModels survive configuration changes, not process death; keep only small restorable UI values
   in `SavedStateHandle`/`rememberSaveable` and re-fetch durable data.
 - Compose: hoist state, keep types stable, use stable lazy-list keys, declare `modifier: Modifier =
-  Modifier` once, launch work from lifecycle-aware effect APIs, and never mutate state or run side
-  effects in composition.
+  Modifier` once, use composition-scoped effect APIs (`LaunchedEffect`/`DisposableEffect`) and
+  lifecycle-aware flow collection, and never mutate state or run side effects in composition.
 - Accessibility and resources: use `stringResource`/plurals, semantic text styles, 48dp minimum
   touch targets, font-scale/RTL/TalkBack checks, and edge-to-edge insets; never hardcode
   user-visible strings.

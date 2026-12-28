@@ -72,8 +72,9 @@ sends events upward. Composable functions stay pure and cheap; effects have owne
   verify type-safe routes/arguments against the plugin version. Pass ids/route values, not complex
   models, and obtain destination dependencies from the owner/DI.
 - Validate route arguments and deep links before use; protect authenticated destinations.
-- Add `@Preview` composables for loading, error/empty, content, and compact/regular/Dynamic Type
-  variants using preview parameters and fake state; previews must not touch network/storage.
+- Add `@Preview` composables for loading, error/empty, content, and compact/medium/expanded window
+  size classes plus large font-scale variants using preview parameters and fake state; previews
+  must not touch network/storage.
 - Verify: layout at largest font scale, RTL, dark/dynamic color, TalkBack order, 48dp targets,
   process death restoration, and recomposition/scroll behavior.
 
@@ -103,6 +104,3 @@ fun ItemRow(
     }
 }
 ```
-
-Keep the clickable bounds covering the whole row (or use a Material row/component that already
-provides the touch target).

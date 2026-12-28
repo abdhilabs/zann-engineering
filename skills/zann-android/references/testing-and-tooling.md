@@ -21,10 +21,12 @@ not declare.
 ## Coroutines and Flow tests
 
 - Use `kotlinx-coroutines-test` (`runTest`, `StandardTestDispatcher`) and injected dispatchers;
-  advance virtual time rather than `Thread.sleep`/`delay`. Avoid `UnconfinedTestDispatcher` for
-  production code that relies on real suspension ordering; it can hide races.
-- Use `MainDispatcherRule`/equivalent test rule if the ViewModel touches `Dispatchers.Main`; verify
-  the project's existing test rule instead of adding another.
+  advance virtual time rather than `Thread.sleep`/`delay`. Avoid `UnconfinedTestDispatcher` when
+  testing production code that relies on real suspension ordering; it can hide races.
+- Use `MainDispatcherRule`/equivalent test rule (`Dispatchers.setMain`/`resetMain` in `@Before`/
+  `@After` or a `TestWatcher`) if the ViewModel touches `Dispatchers.Main`; verify the project's
+  existing test rule instead of adding another. Share its test dispatcher/scheduler with `runTest`
+  (`runTest(mainDispatcherRule.testDispatcher)`) so virtual time advances the same scheduler.
 - Test cancellation, timeout, error mapping, stale-result suppression (for example `flatMapLatest`),
   and continuation double-resume/cancel-before-install. For `StateFlow`, compare states/events
   deterministically; use Turbine or a collector only if the dependency already exists.
@@ -61,19 +63,26 @@ fun loadsItems() = runBlocking {
     assertEquals(3, viewModel.items.value.size)
 }
 
-// RIGHT: injected dispatcher/rule, explicit async completion, deterministic
-@Test
-fun loadsItems() = runTest {
-    val viewModel = ItemsViewModel(
-        repository = FakeItemsRepository(items = listOf(a, b, c)),
-        dispatcher = StandardTestDispatcher(testScheduler),
-    )
-    viewModel.load()
-    advanceUntilIdle()
-    assertEquals(3, viewModel.uiState.value.items.size)
-    assertEquals(false, viewModel.uiState.value.isLoading)
+// RIGHT: shared MainDispatcherRule scheduler, explicit async completion, deterministic
+@OptIn(ExperimentalCoroutinesApi::class)
+class ItemsViewModelTest {
+    @get:Rule val mainDispatcherRule = MainDispatcherRule()
+
+    @Test
+    fun loadsItems() = runTest(mainDispatcherRule.testDispatcher) {
+        val viewModel = ItemsViewModel(
+            repository = FakeItemsRepository(items = listOf(a, b, c)),
+        )
+        viewModel.load() // viewModelScope runs on Dispatchers.Main (the rule's test dispatcher)
+        advanceUntilIdle()
+        assertEquals(3, viewModel.uiState.value.items.size)
+        assertEquals(false, viewModel.uiState.value.isLoading)
+    }
 }
 ```
 
-`ItemsViewModel`, `FakeItemsRepository`, `a`/`b`/`c`, and `dispatcher` above are illustrative; adapt
-to the project's test rules and CoroutineDispatcher injection pattern.
+`ItemsViewModel`, `FakeItemsRepository`, `a`/`b`/`c`, and `MainDispatcherRule` above are illustrative;
+install the rule with `Dispatchers.setMain`/`resetMain` and expose its `testDispatcher` so `runTest`
+shares the scheduler. If the ViewModel takes an injected dispatcher, pass a
+`StandardTestDispatcher(testScheduler)` and keep the rule for any code touching
+`Dispatchers.Main`.
