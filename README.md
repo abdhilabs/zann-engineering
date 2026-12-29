@@ -7,7 +7,7 @@ It gives an agent a consistent default for implementation discipline, review, Sw
 ## Skills
 
 - `zann-coding` — implement the smallest correct change.
-- `zann-review` — review scope, architecture, behavior, and risk.
+- `zann-review` — two-axis review since a fixed point: Standards (repo rules + smell baseline) and Spec.
 - `zann-workflow` — choose the feature, bug-fix, or review loop.
 - `zann-ios` — Swift/Apple-platform working standard with its 145-rule style catalog and check scripts.
 - `zann-architecture` — architecture working standard with references for MVVM + Clean Architecture, TCA (iOS), MVI + Clean Architecture, networking, and sockets/WebSockets.
@@ -78,7 +78,7 @@ The skills keep behavior consistent; the runner remains responsible for executin
 ```text
 skills/                          agent skills (SKILL.md plus references/, rules/, scripts/ where needed)
   zann-coding/                   implementation procedure
-  zann-review/                   review procedure
+  zann-review/                   two-axis standards and spec review procedure
   zann-workflow/                 task-loop selection
   zann-ios/                      145-rule Swift style catalog, checker, and rule index
   zann-architecture/             MVVM, TCA, MVI, networking, and sockets references

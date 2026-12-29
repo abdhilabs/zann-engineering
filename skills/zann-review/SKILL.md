@@ -1,15 +1,120 @@
 ---
 name: zann-review
-description: Use when reviewing a change or diff.
+description: Use when reviewing a diff against a fixed point.
 ---
 
 # Zann Review
 
-1. Inspect the diff and identify the user-visible change.
-2. Map changed files to the gap they close.
-3. Check architecture, duplicate abstractions, and existing conventions.
-4. Run focused tests and the relevant full suite.
-5. Run `git diff --check` and inspect status.
-6. Report findings first, then residual risk and next step.
+Two-axis review of the changes since a fixed point the user supplies:
 
-Keep review pending until the user explicitly asks to publish, merge, or resolve it.
+- **Standards** — does the change follow the repository's documented rules and the judgment-only
+  smell baseline? (`references/smell-baseline.md`)
+- **Spec** — does the change do what the originating issue/spec asked for?
+
+Run both axes in parallel sub-agents with fresh context so neither sees the other's reasoning, then
+aggregate their reports side by side. If the harness has no sub-agent tool, run two independent
+sequential passes with only that axis's context.
+
+## 1. Pin the fixed point
+
+Whatever the user named is the fixed point: a commit SHA, branch, tag, `main`, `HEAD~5`. If none was
+given, ask which ref to review against; do not guess.
+
+Validate before spawning anything:
+
+```bash
+git rev-parse --verify "<fixed-point>^{commit}"
+BASE=$(git merge-base "<fixed-point>" HEAD)
+git diff "$BASE"
+git ls-files --others --exclude-standard
+git log "<fixed-point>..HEAD" --oneline
+```
+
+A bad ref fails visibly. An empty diff (including untracked files) stops here with "nothing to
+review"; do not launch sub-agents. If the working tree contains unrelated edits, say so and ask
+whether to stash them or include them.
+
+## 2. Identify the spec source
+
+Look in this order:
+
+1. Issue references in commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.) — fetch via the
+   repository's tracker workflow/CLI if configured; do not invent issue contents.
+2. A path the user passed as an argument.
+3. A spec/PRD file under `docs/`, `specs/`, or `.scratch/` matching the branch or feature.
+4. Ask the user where the spec is.
+
+If the user says there is no spec, skip the Spec pass and report `no spec available`; never infer
+requirements from the implementation.
+
+## 3. Identify the standards sources
+
+Collect every file that documents how code should be written in this repository:
+
+- `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `CODING_STANDARDS.md`, `CONTEXT.md`, `STYLE.md`,
+  `STANDARDS.md`, `docs/adr/`, and similar files.
+- Repository-specific instructions referenced there, including relevant Zann platform/architecture
+  skills when the repository has no rule of its own.
+- Formatter/linter configs (`.editorconfig`, SwiftLint/SwiftFormat, ktlint/detekt, ESLint, etc.) to
+  note what tooling already enforces — do not re-review what a tool checks.
+
+The repository's documented rules always override the baseline. Read
+`references/smell-baseline.md` and pass its full text to the Standards pass: those smells are
+judgment-only heuristics, never hard violations.
+
+## 4. Spawn both passes in parallel
+
+Send both sub-agent calls together in one turn using the runner's parallel sub-agent/delegation
+capability, each with a fresh context and the guard: **"Do not invoke the review skill again or
+spawn additional agents; perform this review directly."** Neither sub-agent edits files.
+
+**Standards prompt** includes:
+
+- The fixed point, both diff commands, and commit list.
+- The standards-source file list and the full smell baseline text.
+- Brief: "Read the standards sources, then the diff. Report per file/hunk: (a) violations of a
+  documented rule with the file and rule cited; (b) possible baseline smells with the smell name,
+  the quoted hunk, and the suggested fix. Mark documented breaches as hard or judgment call per the
+  source; baseline smells are always judgment calls. Skip anything tooling enforces. Under 500
+  words."
+
+**Spec prompt** includes:
+
+- The fixed point, both diff commands, commit list, and the spec path or fetched spec text.
+- Brief: "Read the spec, then the diff. Report: (a) requirements missing or only partial; (b)
+  behavior not requested (scope creep); (c) requirements that look implemented incorrectly. Quote
+  the spec line for every finding. Under 500 words."
+
+## 5. Aggregate, verify, and report
+
+- Present the two reports under `## Standards` and `## Spec`, verbatim or lightly cleaned. Do not
+  merge, rerank, or select a single overall winner: one axis passing must not hide the other failing.
+- Every finding must carry a citation (standards file + rule, smell + quoted hunk, or spec line).
+  Spot-check citations/hunks before presenting them as facts; if a source cannot be read, mark the
+  finding unverified rather than inventing evidence.
+- Run the repository's focused tests and relevant full suite when safe, plus `git diff --check` and
+  `git status --short`; report commands and real results, separating pre-existing failures from
+  regressions. Do not claim checks you could not run.
+- End with a one-line summary: finding count per axis and the worst issue within each axis (or
+  `no spec available`). Do not pick a winner across axes.
+- Report findings first, then residual risk and next step. Keep the review pending until the user
+  explicitly asks to apply fixes, publish, merge, or resolve it.
+
+## Why two axes
+
+A change can pass one axis and fail the other:
+
+- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
+- Code that does exactly what the issue asked but breaks repository conventions → **Spec pass,
+  Standards fail.**
+
+Separating the reports lets the user see both failures instead of a blended verdict.
+
+## Working rules
+
+- Fixed point comes from the user; never guess it and never start on a bad ref/empty diff.
+- Repository standards override the smell baseline; smells are always labeled judgment calls.
+- Missing spec means `no spec available`, not requirements invented from the diff.
+- Sub-agent findings are hypotheses until citations are checked; no fabricated test, build, or
+  spec results.
+- Review is read-only unless the user explicitly asks to apply fixes.
