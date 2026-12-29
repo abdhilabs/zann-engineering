@@ -16,6 +16,11 @@
 
 - Wrap UIKit views/controllers with `UIViewRepresentable`/`UIViewControllerRepresentable`; let the
   coordinator own delegates/callbacks and inject dependencies instead of reading globals.
+- When a UIKit controller comes from a factory handle, retain the handle in the Coordinator and
+  call its teardown from `dismantleUIViewController`. Treat identity-defining inputs (page ids,
+  configuration) as fixed for that representable's lifetime and refresh only callbacks in
+  `updateUIViewController`; changing an identity input needs a new SwiftUI identity, not in-place
+  mutation.
 - Implement `updateUIView`/`updateUIViewController` narrowly (diff before mutating) to avoid loops
   or reloading on unrelated state changes; cancel tasks/observers on dismantle where available.
 - Prefer SwiftUI when it meets the interaction, accessibility, and performance needs; choose UIKit
