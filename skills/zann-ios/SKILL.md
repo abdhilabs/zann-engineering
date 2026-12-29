@@ -34,6 +34,10 @@ A bracketed lowercase hyphenated token like [`guards-at-top`] is a rule id; brac
 
 Read only the rule files the current task touches. Rules not summarized here cover both formatter-driven details (spacing, modifier order, wrapping, blank lines) and semantic rules (for example `anonymous-trailing-closures`, `omit-explicit-init`); consult `rules/` whenever a rule is not stated above. Enumerate the full catalog from the installed skill with `ls <skills-dir>/zann-ios/rules/`, open the generated topic index at `<skills-dir>/zann-ios/references/rule-index.md`, or run `python3 <skills-dir>/zann-ios/scripts/check-skill-refs.py`; the script prints every rule with no bracketed citation in this summary.
 
+## References
+
+- `references/rule-index.md` — generated topic index of every rule file (`rules/<rule-id>.md`); use it to find the relevant rule files before reading them.
+
 ## Precedence and settled conflicts
 
 Where the house rules and the Airbnb rules disagree, this table records the settled decision. Do not re-open it per review.
