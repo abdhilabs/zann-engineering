@@ -88,6 +88,9 @@ resources/accessibility, testing/tooling, security/release, and performance. It 
 mechanical Kotlin style checker (`scripts/check-style.sh`) for width/tab/whitespace/EOF checks and
 the same router/reference/self-scope checks as the other reference skills.
 
+`skills/zann-review/` is a process skill; structural tests check its frontmatter and reference
+links, not its prose behavior. Review the two-axis contract manually when changing it.
+
 ## Verification
 
 Run the installer test after changing the installer, the instruction template, or skill layout:

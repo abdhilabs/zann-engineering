@@ -18,8 +18,8 @@ step.
 
 ## Review
 
-Follow `zann-review`: pin the fixed point, collect Standards sources and the spec, run the
-Standards and Spec passes in parallel, report them side by side without reranking, verify tests and
-the diff, and keep the review pending until the user asks to apply fixes or publish.
+Follow `zann-review` for the two-axis Standards/Spec review contract and its fixed-point and
+verification rules; keep findings separate and pending until the user asks to apply fixes or
+publish.
 
 Use the target repository's conventions before these defaults.

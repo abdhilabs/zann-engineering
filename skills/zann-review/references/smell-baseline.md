@@ -1,14 +1,17 @@
 # Smell baseline
 
-Judgment-only heuristics for the Standards axis, adapted from the code-smell vocabulary in
-Refactoring (chapter 3). They apply when a repository documents nothing more specific.
+Judgment-only heuristics for the Standards axis, drawn from the generic refactoring code-smell
+vocabulary. This is a deliberate 11-smell subset; do not extend it from memory during review.
 
-- **Repository rules override.** If a documented repository standard endorses what a smell would
-  flag, suppress the smell finding.
+- **Repository rules override.** If a documented repository or platform-skill standard endorses
+  what a smell would flag, suppress the smell finding.
 - **Always a judgment call.** Report each as a labelled heuristic ("possible Feature Envy"), never
   as a hard violation. Tooling-enforced style is skipped; do not re-report formatter/linter errors.
 - **Match the diff, cite the hunk.** Each finding names the smell, quotes the relevant hunk, and
   suggests the fix below.
+- **Spec-dependent concerns stay on the Spec axis.** Speculative Generality is intentionally omitted
+  here because the Standards pass has no spec to judge whether abstraction is premature; the Spec
+  axis reports unrequested scope instead.
 
 ## Names and boundaries
 
@@ -34,8 +37,6 @@ Refactoring (chapter 3). They apply when a repository documents nothing more spe
   Fix: gather what changes together into one module/owner.
 - **Divergent Change** — one file or module is edited for several unrelated reasons. Fix: split so
   each module changes for one reason.
-- **Speculative Generality** — abstractions, parameters, hooks, or layers were added for needs the
-  spec does not have. Fix: delete/inline until a real need appears.
 - **Middle Man** — a class or function mostly delegates onward without adding behavior. Fix: remove
   it and call the real target directly.
 - **Refused Bequest** — a subclass or implementer ignores/overrides most of what it inherits. Fix:

@@ -7,7 +7,7 @@ It gives an agent a consistent default for implementation discipline, review, Sw
 ## Skills
 
 - `zann-coding` — implement the smallest correct change.
-- `zann-review` — two-axis review since a fixed point: Standards (repo rules + smell baseline) and Spec.
+- `zann-review` — two-axis review against a fixed point: Standards (repo rules + smell baseline) and Spec.
 - `zann-workflow` — choose the feature, bug-fix, or review loop.
 - `zann-ios` — Swift/Apple-platform working standard with its 145-rule style catalog and check scripts.
 - `zann-architecture` — architecture working standard with references for MVVM + Clean Architecture, TCA (iOS), MVI + Clean Architecture, networking, and sockets/WebSockets.
