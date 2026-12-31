@@ -91,6 +91,10 @@ the same router/reference/self-scope checks as the other reference skills.
 `skills/zann-review/` is a process skill; structural tests check its frontmatter and reference
 links, not its prose behavior. Review the two-axis contract manually when changing it.
 
+`skills/zann-writing/` is a router with references for voice/tone, UI copy patterns,
+documentation/release notes, and the copy-review checklist. It is prose guidance; review it
+manually when changing voice or terminology guidance.
+
 ## Verification
 
 Run the installer test after changing the installer, the instruction template, or skill layout:
