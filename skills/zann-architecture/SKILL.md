@@ -53,6 +53,8 @@ When proposing a new capability or API surface, argue from reuse first:
   compatibility cost. Types internal to the design stay internal.
 - A proposal or sample-implementation deliverable ends with a change-rationale section answering
   "why not extend X?" for each new type, and a tradeoff table (choice, why, cost/alternative).
+- Do not add a `Non-goals` section to a proposal for this user: it lists options the reader cannot
+  act on. State concrete constraints and exclusions inline where they affect the chosen design.
 - When the requester says to treat an existing helper or prototype as nonexistent, omit it from
   the design entirely; cite it only as a documented constraint or defect, never as the
   foundation of the new contract.
