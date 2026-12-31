@@ -199,6 +199,7 @@ Before calling Swift work done:
 - [ ] Protocol conformances in focused, MARKed extensions with per-declaration access control.
 - [ ] Dead code, template comments, and unused declarations removed.
 - [ ] Failure paths and cancellation handled or explicitly reported; no silenced concurrency diagnostics.
+- [ ] Formatting: declaration/property/guard bodies are multi-line, single-line conditions stay inline, and call/parameter lists have no trailing comma.
 - [ ] Behaviour-changing flows have tests at the contract level; new suites use Swift Testing.
 - [ ] Accessibility basics checked on changed UI: Dynamic Type, labels/reading order, contrast, touch targets, reduced motion. Report what was actually exercised.
 
