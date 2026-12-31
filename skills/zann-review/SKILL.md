@@ -117,4 +117,9 @@ Separating the reports lets the user see both failures instead of a blended verd
 - Missing spec means `no spec available`, not requirements invented from the diff.
 - Sub-agent findings are hypotheses until citations are checked; no fabricated test, build, or
   spec results.
+- Do not rerun reviews until a pass returns clean: each fix adds new code and the smell half is
+  judgment-based, so passes do not converge. Act on findings backed by a rule, quoted hunk, or spec
+  line, then stop.
+- Prefer reviewing in a fresh session; the authoring session carries the assumptions that shaped
+  the diff and tends to confirm them.
 - Review is read-only unless the user explicitly asks to apply fixes.
