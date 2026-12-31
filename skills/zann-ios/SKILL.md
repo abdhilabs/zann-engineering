@@ -36,7 +36,7 @@ Read only the rule files the current task touches. Rules not summarized here cov
 
 ## References
 
-- `references/api-design.md` — Apple-style Swift API design and naming: clarity at call site, argument labels, mutating/non-mutating pairs, and public documentation comments.
+- `references/api-design.md` — Apple-style Swift API design and naming: call-site clarity, role-based names and argument labels, side-effect/mutating pairs, API surface/availability/errors, and DocC-style documentation comments.
 - `references/house-rules.md` — Zann house overrides and additions: 160-column width, collection-only trailing commas, single-line conditions, multi-line guard bodies; wins where it differs from the mirrored catalog.
 - `references/rule-index.md` — generated topic index of every rule file (`rules/<rule-id>.md`); use it to find the relevant rule files before reading them.
 
@@ -102,10 +102,11 @@ defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 160
 
 ## API design and naming
 
-For new or renamed public APIs, argument labels, method pairs, and documentation comments, read
-`references/api-design.md`: optimize for clarity at the call site, name by role not type, use
-labels that complete the phrase, distinguish mutating/non-mutating operations, and keep public
-`///` documentation synced with behavior.
+For new or renamed APIs, argument labels, method pairs, API surface choices, and documentation
+comments, read `references/api-design.md`: optimize for clarity at the call site, name by role not
+type, use labels that complete the phrase, distinguish mutating/non-mutating operations
+(`sort`/`sorted`, `stripNewlines`/`strippingNewlines`, `union`/`formUnion`), default to `internal`
+access, and keep `///` DocC documentation synced for every declaration.
 
 ## General Swift style
 
