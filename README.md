@@ -63,7 +63,7 @@ The installer:
 
 Start Codex, OpenCode, Claude Code, or Pi from the target repository. The runner reads `AGENTS.md` and discovers skills from its configured skills directory.
 
-Pass `--skills-dir` (or set `AGENT_SKILLS_DIR`) to the directory your runner reads. Runner locations differ: for example, Claude Code uses `~/.claude/skills` or a project `.claude/skills`; check your runner's documentation for its exact path. For Hermes, link or copy every skill directory under `skills/` into `~/.hermes/profiles/<name>/skills/`.
+Pass `--skills-dir` (or set `AGENT_SKILLS_DIR`) to the directory your runner reads. Runner locations differ: for example, Claude Code uses `~/.claude/skills` or a project `.claude/skills`; check your runner's documentation for its exact path.
 
 Run the style check from the target repository through the installed skill, where `<skills-dir>` is your configured skills directory (`~/.agents/skills` by default):
 

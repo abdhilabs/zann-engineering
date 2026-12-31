@@ -11,16 +11,16 @@ Two-axis review of the changes since a fixed point the user supplies:
   smell baseline? (`references/smell-baseline.md`)
 - **Spec** — does the change do what the originating issue/spec asked for?
 
-Run both axes in parallel sub-agents with fresh context so neither sees the other's reasoning, then
-aggregate their reports side by side. If the harness has no sub-agent tool, run two independent
-sequential passes with only that axis's context.
+Run both axes as independent passes with fresh context (in parallel when tooling supports it;
+sequentially otherwise) so neither sees the other's reasoning, then aggregate their reports side by
+side.
 
 ## 1. Pin the fixed point
 
 Whatever the user named is the fixed point: a commit SHA, branch, tag, `main`, `HEAD~5`. If none was
 given, ask which ref to review against; do not guess.
 
-Validate before spawning anything:
+Validate before starting any review pass:
 
 ```bash
 git rev-parse --verify "<fixed-point>^{commit}"
@@ -32,7 +32,7 @@ git log "$BASE..HEAD" --oneline
 ```
 
 A bad ref or empty merge-base fails visibly. An empty diff (including untracked files) stops here
-with "nothing to review"; do not launch sub-agents. Read the contents of untracked files too — the
+with "nothing to review"; do not start review passes. Read the contents of untracked files too — the
 name list from `git ls-files --others` is not their content. If the working tree contains unrelated
 edits, say so and ask whether to stash them or include them.
 
@@ -72,18 +72,19 @@ override the smell baseline, and platform rules take precedence over baseline he
 judgment-only heuristics, never hard violations. The baseline is a deliberate subset — do not
 extend it from memory during review.
 
-## 4. Spawn both passes in parallel
+## 4. Run both passes independently
 
-Send both sub-agent calls together in one turn using the runner's parallel sub-agent/delegation
-capability, each with a fresh context, the read-only guard, and the no-delegation guard repeated in
-its prompt. Both passes read the untracked file contents, skip generated/vendored/lock/binary files
-unless the change is about them (naming skipped paths), and state what they could not read in full.
+Start both passes together when parallel tooling is available, each with a fresh context, the
+read-only guard, and the no-recursion guard repeated in its prompt. Otherwise run them sequentially
+with only that axis's context. Both passes read the untracked file contents, skip
+generated/vendored/lock/binary files unless the change is about them (naming skipped paths), and
+state what they could not read in full.
 
 **Standards prompt** includes:
 
 - The fixed point, both diff commands, untracked file list, and commit list.
 - The standards-source file list and the full smell baseline text.
-- "Read-only: do not edit files. Do not invoke the review skill again or spawn additional agents;
+- "Read-only: do not edit files. Do not invoke the review skill again or start additional helpers;
   perform this review directly."
 - Brief: "Read the standards sources, untracked file contents, and the diff. Report per file/hunk:
   (a) violations of a documented rule with the file and rule cited; (b) possible baseline smells
@@ -96,7 +97,7 @@ unless the change is about them (naming skipped paths), and state what they coul
 
 - The fixed point, both diff commands, untracked file list, commit list, and the spec path or
   fetched spec text.
-- "Read-only: do not edit files. Do not invoke the review skill again or spawn additional agents;
+- "Read-only: do not edit files. Do not invoke the review skill again or start additional helpers;
   perform this review directly."
 - Brief: "Read the spec, untracked file contents, and the diff. Report: (a) requirements missing or
   only partial; (b) behavior not requested (scope creep); (c) requirements that look implemented
@@ -130,6 +131,26 @@ unless the change is about them (naming skipped paths), and state what they coul
       stated explicitly.
 - [ ] Missing spec reported as `no spec available`, not inferred requirements.
 
+## Independent read-only review
+
+When the user asks for an independent read-only second-opinion review, use the repository's
+configured review command or a separate read-only reviewer; save findings in the project's normal
+review location, not a hardcoded path.
+
+Prompt rules:
+
+- Name the exact files/scope under review and state the tests to run.
+- Say `Do NOT edit any file`; ask for concise structured findings: technical/factual errors,
+  contradictions or precedence conflicts, readability/usability for coding agents, missing
+  tests/docs, and ranked fixes (or `NO REMAINING ISSUES` if clean).
+- Require checking files directly and running cheap tests; forbid inventing citations and naming
+  unrelated competitors/upstreams unless already present.
+- Do not ask the reviewer to edit or apply fixes.
+
+After it returns, report findings and the saved location and leave files unchanged until the user
+asks to apply them. Apply only independently validated findings item by item, rerun tests, and do
+not mention the external reviewer or helper persona in commit messages.
+
 ## Why two axes
 
 A change can pass one axis and fail the other:
@@ -145,11 +166,11 @@ Separating the reports lets the user see both failures instead of a blended verd
 - Fixed point comes from the user; never guess it and never start on a bad ref/empty diff.
 - Repository standards override the smell baseline; smells are always labeled judgment calls.
 - Missing spec means `no spec available`, not requirements invented from the diff.
-- Sub-agent findings are hypotheses until citations are checked; no fabricated test, build, or
+- Review-pass findings are hypotheses until citations are checked; no fabricated test, build, or
   spec results.
 - Do not chase a clean verdict by rerunning in a loop: each fix adds new code and the smell half is
   judgment-based, so passes do not converge. Act on findings backed by a rule, quoted hunk, or spec
   line, then stop; when asked to re-review an applied fix, scope that pass to the changed hunks.
-- Prefer reviewing in a fresh session; the authoring session carries the assumptions that shaped
-  the diff and tends to confirm them.
+- Prefer reviewing with fresh context; the authoring context carries assumptions that shaped the
+  diff and tends to confirm them.
 - Review is read-only unless the user explicitly asks to apply fixes.

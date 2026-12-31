@@ -21,8 +21,9 @@ step.
 Start from the requested base branch (default `develop` when directed) and create a dedicated docs
 branch. Draft the proposal in English under `docs/proposals/` with the contract, iOS/Android
 implementation where applicable, compatibility and rollout, edge cases, and verification limits.
-Ask `@scribe` for a read-only review (save the review under the handover directory), fix every
-blocking/high finding, and re-review until it returns PASS before committing and pushing.
+Request an independent read-only review using the project's configured review channel or a separate
+reviewer, fix every blocking/high finding, and re-review until it passes before committing and
+pushing.
 
 Keep the contract and examples as small as the requirement allows: omit a `Non-goals` section
 unless requested (state exclusions inline where they affect behavior), use the application's
@@ -35,6 +36,17 @@ Iterative edits belong in the proposal/implementation commits, not a trail of ti
 the user asks to fix commit history, squash proposal revisions into one docs commit and code,
 tests, and samples into one implementation commit from the base branch, then force-push with
 `--force-with-lease` only after explicit instruction.
+
+## Research
+
+For a multi-source research request, split the work into independent angles (in parallel when
+available, sequentially otherwise), using public sources and requiring concrete findings, source
+URLs, and a clear split between normative documentation, observed repository practice, and
+inference; reject fabricated citations. Synthesize the results into a written note with a bottom
+line, conflicts or nuances, concrete practice implications, and explicit verification limits —
+parallel agreement is not proof. When research informs a change, apply only claims backed by
+checked sources, label repo-specific practice as such, and keep the evidence note alongside the
+change. For major changes, request an independent read-only review before committing.
 
 ## Review
 
