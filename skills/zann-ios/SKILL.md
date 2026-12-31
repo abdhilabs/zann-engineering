@@ -70,7 +70,7 @@ Where the house rules and the Airbnb rules disagree, this table records the sett
 - Empty braces contain a single space: `init() { }`, never `init() {}` [`space-in-empty-braces`].
 - Single-line closures carry one space inside each brace [`closure-brace-spacing`].
 - One space around infix operators and `->`; no space before a colon, one after; no space inside collection brackets [`infix-operator-spacing`], [`colon-spacing`], [`no-space-inside-collection-brackets`].
-- Multi-line conditions break after the leading keyword and indent continuation by 2 spaces [`multi-line-conditions`]. Single-line `guard let x else { … }` keeps `else` on the same line; multi-line guards put `else` on its own line [`wrap-guard-else`].
+- Keep single-line conditions on one line: `if arguments == [...] {` and `guard let x else {` must not break after the leading keyword. Only conditions that genuinely span multiple lines break after `if`/`guard` and indent continuation by 2 spaces [`multi-line-conditions`]. Multi-line guards put `else` on its own line [`wrap-guard-else`].
 - No semicolons [`no-semicolons`]. Multi-line string literals indent content one level [`indent-multiline-string-literals`].
 - Do not use `#imageLiteral` or `#colorLiteral`.
 
