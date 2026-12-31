@@ -2,13 +2,12 @@
 
 Zann is my personal coding-agent working standard — the set of skills I load every day for coding, reviewing, and architecture work across repositories.
 
-It gives an agent a consistent default for implementation discipline, review, Swift/Apple-platform practice, Kotlin/Android practice, SwiftUI, Swift concurrency, architecture, and product writing when the target repository does not define its own. Repository-specific rules and conventions always take precedence.
+It gives an agent a consistent default for implementation discipline, review, Swift/Apple-platform practice, Kotlin/Android practice, SwiftUI, Swift concurrency, and architecture when the target repository does not define its own. Repository-specific rules and conventions always take precedence.
 
 ## Skills
 
 - `zann-coding` — implement the smallest correct change.
 - `zann-review` — two-axis review against a fixed point: Standards (repo rules + smell baseline) and Spec.
-- `zann-writing` — product copy and docs in the Apple idiom: voice/tone, UI copy, errors/empty states, documentation, release notes, and review checklist.
 - `zann-workflow` — choose the feature, bug-fix, or review loop.
 - `zann-ios` — Swift/Apple-platform working standard with its 145-rule style catalog and check scripts.
 - `zann-architecture` — architecture working standard with references for MVVM + Clean Architecture, TCA (iOS), MVI + Clean Architecture, networking, and sockets/WebSockets.
@@ -21,7 +20,7 @@ It gives an agent a consistent default for implementation discipline, review, Sw
 I keep these skills linked into my agent's skills directory and use them as my default baseline:
 
 1. Start with `zann-coding` and `zann-workflow` to choose the implementation, bug-fix, or review loop.
-2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, `zann-architecture` for structure and state-ownership decisions, and `zann-writing` for user-facing copy, docs, and release notes.
+2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
 3. Finish with `zann-review` on the diff, keeping evidence and verification limits explicit.
 
 Target repository conventions and `zann-architecture` own architecture and state ownership; each platform skill owns its platform technique (`zann-ios`, `zann-android`, `zann-swiftui`, `zann-swift-concurrency`).
@@ -80,7 +79,6 @@ The skills keep behavior consistent; the runner remains responsible for executin
 skills/                          agent skills (SKILL.md plus references/, rules/, scripts/ where needed)
   zann-coding/                   implementation procedure
   zann-review/                   two-axis standards and spec review procedure
-  zann-writing/                  Apple-style product writing reference set
   zann-workflow/                 task-loop selection
   zann-ios/                      145-rule Swift style catalog, checker, and rule index
   zann-architecture/             MVVM, TCA, MVI, networking, and sockets references

@@ -36,6 +36,7 @@ Read only the rule files the current task touches. Rules not summarized here cov
 
 ## References
 
+- `references/api-design.md` — Apple-style Swift API design and naming: clarity at call site, argument labels, mutating/non-mutating pairs, and public documentation comments.
 - `references/house-rules.md` — Zann house overrides and additions: 160-column width, collection-only trailing commas, single-line conditions, multi-line guard bodies; wins where it differs from the mirrored catalog.
 - `references/rule-index.md` — generated topic index of every rule file (`rules/<rule-id>.md`); use it to find the relevant rule files before reading them.
 
@@ -98,6 +99,13 @@ defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 160
 - Name tuple members; beyond roughly three fields, make a struct [`name-tuple-elements`].
 - Descriptive generic parameter names (`Element`, `Key`) where helpful; short conventional names such as `T` are fine for simple helpers.
 - Delegate methods take the unnamed source first and describe the event: `func namePickerView(_ namePickerView: NamePickerView, didSelectName name: String)`.
+
+## API design and naming
+
+For new or renamed public APIs, argument labels, method pairs, and documentation comments, read
+`references/api-design.md`: optimize for clarity at the call site, name by role not type, use
+labels that complete the phrase, distinguish mutating/non-mutating operations, and keep public
+`///` documentation synced with behavior.
 
 ## General Swift style
 
