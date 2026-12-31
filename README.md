@@ -23,7 +23,7 @@ I keep these skills linked into my agent's skills directory and use them as my d
 2. Pull in `zann-ios` for Swift/Apple-platform style and checks, `zann-android` for Kotlin/Android style, Compose, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance rules, `zann-swiftui` for SwiftUI technique, `zann-swift-concurrency` for isolation/Sendable/task rules, and `zann-architecture` for structure and state-ownership decisions.
 3. Finish with `zann-review` on the diff, keeping evidence and verification limits explicit.
 
-Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
+Target repository conventions and `zann-architecture` own architecture and state ownership; each platform skill owns its platform technique (`zann-ios`, `zann-android`, `zann-swiftui`, `zann-swift-concurrency`).
 
 ## Install
 
@@ -84,7 +84,7 @@ skills/                          agent skills (SKILL.md plus references/, rules/
   zann-architecture/             MVVM, TCA, MVI, networking, and sockets references
   zann-swiftui/                  SwiftUI reference set
   zann-swift-concurrency/        Swift concurrency reference set
-  zann-android/                  Kotlin/Android reference set
+  zann-android/                  Kotlin/Android reference set and mechanical style checker
 setup/install.sh                 installer and AGENTS.md integration
 templates/agent-instructions.md  managed repository instruction block
 tests/test_install.sh            installer end-to-end test

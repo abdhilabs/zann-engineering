@@ -11,6 +11,13 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parent.parent
 RULES = SKILL_DIR / "rules"
 INDEX = SKILL_DIR / "references" / "rule-index.md"
+HOUSE_OVERRIDES = {
+    "column-width": "Zann house override: 160 columns — see [house-rules.md](house-rules.md).",
+    "long-function-invocation": "Zann house override: closing paren own line, no trailing comma in call/declaration lists — see [house-rules.md](house-rules.md).",
+    "multi-line-conditions": "Zann house clarification: single-line conditions stay inline — see [house-rules.md](house-rules.md).",
+    "trailing-commas": "Zann house override: array/dictionary literals only; never calls/params/tuples — see [house-rules.md](house-rules.md).",
+    "wrap-guard-else": "Zann house addition: non-empty guard bodies are multi-line — see [house-rules.md](house-rules.md).",
+}
 
 
 def summarize(text):
@@ -40,7 +47,11 @@ def render():
     ]
     for path in sorted(RULES.glob("*.md")):
         rule_id = path.stem
-        lines.append(f"| [`{rule_id}`](../rules/{rule_id}.md) | {summarize(path.read_text(encoding='utf-8'))} |")
+        summary = summarize(path.read_text(encoding="utf-8"))
+        override = HOUSE_OVERRIDES.get(rule_id)
+        if override:
+            summary = f"{summary} **{override}**"
+        lines.append(f"| [`{rule_id}`](../rules/{rule_id}.md) | {summary} |")
     return "\n".join(lines) + "\n"
 
 

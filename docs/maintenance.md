@@ -22,6 +22,8 @@ python3 skills/zann-ios/scripts/build-rule-index.py --check
 ```
 
   `references/rule-index.md` is generated; do not edit it by hand. The installer test runs `--check`.
+  The generator annotates rules with Zann house overrides (`references/house-rules.md`); change the
+  override map in `build-rule-index.py` when a house rule overrides a mirrored rule.
 
 - Check SKILL.md rule ids:
 
@@ -71,18 +73,20 @@ cross-link; only `SKILL.md`, `README.md`, `AGENTS.md`, and `references/...` path
 not mention other `.md` filenames in reference files, even inside code spans; keep real cross-links
 as `references/...` paths.
 
-The canonical ownership sentence appears in README, the installed template, and `zann-ios`,
-`zann-swiftui`, `zann-swift-concurrency`, `zann-android` SKILL.md; `tests/test_install.sh` mirrors
-that sentence as a constant, so update all seven places together (six documents plus the test
-constant). Structural tests do not judge semantic consistency; review skill/reference prose manually
+The platform skills (`zann-ios`, `zann-android`, `zann-swiftui`, `zann-swift-concurrency`) each
+state their own scope and defer architecture/state ownership to `zann-architecture` and target
+repository conventions. `tests/test_install.sh` checks each self-scope statement and the shared
+architecture clause, so platform skills do not need to repeat one cross-platform ownership
+sentence. Structural tests do not judge semantic consistency; review skill/reference prose manually
 against these rules during maintenance.
 
 ## Android reference skill
 
 `skills/zann-android/` is a router with focused `references/*.md` files covering Kotlin style,
 Compose UI and state, coroutines/Flow, lifecycle/navigation, persistence/background work,
-resources/accessibility, testing/tooling, security/release, and performance. It follows the same
-router/reference and canonical-ownership checks as the SwiftUI and concurrency skills.
+resources/accessibility, testing/tooling, security/release, and performance. It also has a
+mechanical Kotlin style checker (`scripts/check-style.sh`) for width/tab/whitespace/EOF checks and
+the same router/reference/self-scope checks as the other reference skills.
 
 ## Verification
 

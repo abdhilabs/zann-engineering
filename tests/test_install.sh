@@ -112,27 +112,27 @@ for directory in sorted((root / "skills").iterdir()):
                     continue
                 if f"references/{target}" not in refs:
                     raise SystemExit(f"{directory.name}/{ref_file.name}: broken reference {target}")
-canonical = (
-    "Target repository conventions and `zann-architecture` own architecture and state ownership; "
-    "`zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, "
-    "layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task "
-    "lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, "
-    "lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, "
-    "security, and performance technique."
+canonical_scope = {
+    "zann-ios": "`zann-ios` owns Swift style/language rules",
+    "zann-android": "`zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique",
+    "zann-swiftui": "`zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique",
+    "zann-swift-concurrency": "`zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics",
+}
+architecture_clause = (
+    "target repository conventions and `zann-architecture` own architecture and state ownership"
 )
-for path in [
-    root / "README.md",
-    root / "templates" / "agent-instructions.md",
-    root / "skills" / "zann-ios" / "SKILL.md",
-    root / "skills" / "zann-swiftui" / "SKILL.md",
-    root / "skills" / "zann-swift-concurrency" / "SKILL.md",
-    root / "skills" / "zann-android" / "SKILL.md",
-]:
-    if canonical not in " ".join(path.read_text(encoding="utf-8").split()):
-        raise SystemExit(
-            f"canonical ownership sentence missing or changed in {path}; "
-            "sync the test constant in tests/test_install.sh with the document wording"
-        )
+for skill_name, scope in canonical_scope.items():
+    normalized = " ".join(
+        (root / "skills" / skill_name / "SKILL.md").read_text(encoding="utf-8").split()
+    ).lower()
+    if scope.lower() not in normalized:
+        raise SystemExit(f"{skill_name}: missing self-scope statement: {scope}")
+    if architecture_clause not in normalized:
+        raise SystemExit(f"{skill_name}: missing architecture/state ownership clause")
+for path in [root / "README.md", root / "templates" / "agent-instructions.md"]:
+    normalized = " ".join(path.read_text(encoding="utf-8").split()).lower()
+    if architecture_clause not in normalized:
+        raise SystemExit(f"{path}: missing architecture/state ownership clause")
 PY
 expected_rules=$(ls "$ROOT/skills/zann-ios/rules" | wc -l | tr -d ' ')
 actual_rules=$(ls "$SKILLS/zann-ios/rules" | wc -l | tr -d ' ')
@@ -376,7 +376,17 @@ from pathlib import Path
 import sys
 
 base = Path(sys.argv[1])
-base.joinpath("clean.swift").write_text('let a = "' + "x" * 150 + '"\n', encoding="utf-8")
+base.joinpath("clean.swift").write_text(
+    'func load(_ url: String) {\n'
+    '  let a = "' + "x" * 148 + '"\n'
+    '  guard let first = url.first else {\n'
+    '    return\n'
+    '  }\n'
+    '  let values = [1, 2]\n'
+    '  print(a, first, values)\n'
+    '}\n',
+    encoding="utf-8",
+)
 base.joinpath("wide.swift").write_text('let a = "' + "x" * 151 + '"\n', encoding="utf-8")
 base.joinpath("cjk.swift").write_text('let a = "' + "字" * 76 + '"\n', encoding="utf-8")
 base.joinpath("emoji.swift").write_text('let a = "' + "😀" * 76 + '"\n', encoding="utf-8")
@@ -384,11 +394,46 @@ base.joinpath("crlf.swift").write_bytes(b"let a = 1\r\n")
 base.joinpath("trailing.swift").write_text("let a = 1  \nlet b = 2\n", encoding="utf-8")
 base.joinpath("tab.swift").write_text("\tlet a = 1\n", encoding="utf-8")
 base.joinpath("noeol.swift").write_text("let a = 1", encoding="utf-8")
+base.joinpath("one_line_body.swift").write_text(
+    "func load() { print(1) }\n", encoding="utf-8"
+)
+base.joinpath("guard_body.swift").write_text(
+    "func load(_ x: Int?) {\n  guard let x else { return }\n  print(x)\n}\n",
+    encoding="utf-8",
+)
+base.joinpath("trailing_comma.swift").write_text(
+    "func load() {\n  print(\n    1,\n    2,\n  )\n}\n",
+    encoding="utf-8",
+)
 PY
 bash "$ROOT/skills/zann-ios/scripts/check-style.sh" "$STYLE/clean.swift" >/dev/null
-for bad in wide cjk emoji crlf trailing tab noeol; do
+for bad in wide cjk emoji crlf trailing tab noeol one_line_body guard_body trailing_comma; do
   if bash "$ROOT/skills/zann-ios/scripts/check-style.sh" "$STYLE/$bad.swift" >/dev/null 2>&1; then
     printf 'Expected check-style.sh to fail on %s.swift\n' "$bad" >&2
+    exit 1
+  fi
+done
+
+# zann-android check-style.sh: mechanical Kotlin checks.
+KT_STYLE="$BASE/kt-style"
+mkdir -p "$KT_STYLE"
+python3 - "$KT_STYLE" <<'PY'
+from pathlib import Path
+import sys
+
+base = Path(sys.argv[1])
+base.joinpath("clean.kt").write_text('val a = "' + "x" * 150 + '"\n', encoding="utf-8")
+base.joinpath("wide.kt").write_text('val a = "' + "x" * 151 + '"\n', encoding="utf-8")
+base.joinpath("cjk.kt").write_text('val a = "' + "字" * 76 + '"\n', encoding="utf-8")
+base.joinpath("crlf.kt").write_bytes(b"val a = 1\r\n")
+base.joinpath("trailing.kt").write_text("val a = 1  \n", encoding="utf-8")
+base.joinpath("tab.kt").write_text("\tval a = 1\n", encoding="utf-8")
+base.joinpath("noeol.kt").write_text("val a = 1", encoding="utf-8")
+PY
+bash "$ROOT/skills/zann-android/scripts/check-style.sh" "$KT_STYLE/clean.kt" >/dev/null
+for bad in wide cjk crlf trailing tab noeol; do
+  if bash "$ROOT/skills/zann-android/scripts/check-style.sh" "$KT_STYLE/$bad.kt" >/dev/null 2>&1; then
+    printf 'Expected Android check-style.sh to fail on %s.kt\n' "$bad" >&2
     exit 1
   fi
 done

@@ -16,7 +16,7 @@ Use this skill whenever creating, editing, reviewing, or refactoring Swift. It i
 - Refactoring, renaming, or reorganizing Swift types, files, or target structure.
 - Deciding between competing style rules in a Swift codebase.
 
-Not for Kotlin/Android (platform-specific lifecycle and concurrency rules differ), not for pure Xcode project/signing operations, and not for runtime diagnosis that needs device telemetry.
+Not for other platform ecosystems (platform-specific lifecycle and concurrency rules differ), not for pure Xcode project/signing operations, and not for runtime diagnosis that needs device telemetry.
 
 Prefer modern SwiftUI state, observation (`@Observable`), navigation (`NavigationStack`), and structured concurrency conventions for work touching those areas; the sections below cover the lintable style.
 
@@ -36,6 +36,7 @@ Read only the rule files the current task touches. Rules not summarized here cov
 
 ## References
 
+- `references/house-rules.md` — Zann house overrides and additions: 160-column width, collection-only trailing commas, single-line conditions, multi-line guard bodies; wins where it differs from the mirrored catalog.
 - `references/rule-index.md` — generated topic index of every rule file (`rules/<rule-id>.md`); use it to find the relevant rule files before reading them.
 
 ## Precedence and settled conflicts
@@ -45,13 +46,13 @@ Where the house rules and the Airbnb rules disagree, this table records the sett
 | Topic | Decision |
 |---|---|
 | Repo tooling vs this skill | A repo's own SwiftFormat/SwiftLint config wins for pure formatting. With no tooling, this skill is the standard. |
-| Line width | 160 columns hard (widened from the Airbnb guide's 100). Airbnb's lint and auto-format strictly enforce 130, so configure any repo formatter to 160 rather than relying on its default. |
+| Line width | 160 columns hard (house override of the mirrored 100/130 guidance); details in `references/house-rules.md`. |
 | Indentation | 2 spaces, no tabs. |
 | Imports | One alphabetized block, attributes last alphabetized (`@_spi` before `@testable` by attribute name) [`alphabetize-and-deduplicate-imports`]. Do **not** insert a blank line before `@testable` unless repo tooling already enforces it. |
 | MARK outside types | `// MARK: - TypeName`, `// MARK: - TypeName + ProtocolName`, or `// MARK: ProtocolName` when the extension immediately follows the type [`mark-types-and-extensions`]. |
 | MARK inside type/extension bodies | Access-level sections only, in order Lifecycle, Open, Public, Package, Internal, Fileprivate, Private [`marks-within-types`]. No descriptive subsections there. `// MARK: - Description` is for top-level file sections only. |
-| Multi-line closing parenthesis | On its own line [`long-function-invocation`]; do not add a trailing comma to the call/declaration argument list (house override). Keeping the closing paren with the final argument is the fallback only where repo formatting already produces it. |
-| Trailing commas | Required on multi-line, multi-element array and dictionary literals only; never on function calls, parameter/argument lists, tuples, or single-line/single-element lists (house override of Airbnb's [`trailing-commas`]). |
+| Multi-line closing parenthesis | On its own line [`long-function-invocation`]; no trailing comma on the call/declaration argument list (house override in `references/house-rules.md`). Keeping the closing paren with the final argument is the fallback only where repo formatting already produces it. |
+| Trailing commas | Required on multi-line, multi-element array and dictionary literals only; never on function calls, parameter/argument lists, tuples, or single-line/single-element lists (house override of Airbnb's [`trailing-commas`]; details in `references/house-rules.md`). |
 | Access control in extensions | Per declaration (`extension Foo { private func … }`); never `private extension` [`extension-access-control`]. |
 | Extension grouping | One extension per protocol conformance is the house default. A single extension conforming to several related protocols with `// MARK: - TypeName + ProtocolA, ProtocolB` is acceptable [`mark-types-and-extensions`]. |
 | Immutability | Airbnb's strict reading is the default: `map`/`compactMap`/`filter` instead of appending/removing [`prefer-immutable-values`]. Use a local mutable accumulator only when it is materially clearer or the copy cost matters, kept in a named helper. |
@@ -62,15 +63,15 @@ Where the house rules and the Airbnb rules disagree, this table records the sett
 
 ## Formatting
 
-- Max 160 display columns (wide CJK/emoji count 2; ZWJ/modifier emoji sequences count once); 2 spaces per indent level (tab indentation fails; inline tabs count as 4 columns); no trailing whitespace, including on blank lines; newline at EOF, LF line endings [`column-width`], [`trailing-whitespace`], [`spaces-over-tabs`], [`newline-at-eof`]. `scripts/check-style.sh` enforces tabs, width, trailing whitespace, CRLF, and EOF newline; exact 2-space indent depth is left to the repo formatter.
+- Max 160 display columns (wide CJK/emoji count 2; ZWJ/modifier emoji sequences count once); 2 spaces per indent level (tab indentation fails; inline tabs count as 4 columns); no trailing whitespace, including on blank lines; newline at EOF, LF line endings [`column-width`], [`trailing-whitespace`], [`spaces-over-tabs`], [`newline-at-eof`]. `scripts/check-style.sh` enforces width/tabs/whitespace/CRLF/EOF plus one-line declaration/guard bodies and call-list trailing commas (heuristic); full 2-space indentation stays with the repo formatter. See `references/house-rules.md`.
 - At most one consecutive blank line [`limit-consecutive-whitespace`]; no blank line at the start or end of a scope [`blank-line-at-start-or-end-of-scopes`]; blank lines around multi-line statements [`blank-lines-around-multiline-statements`].
 - Opening brace on the same line [`whitespace-around-braces`]; `else` on the same line as `}`.
 - Wrap function, initializer, subscript, and computed-property bodies onto multiple lines; a non-empty body never shares the declaration line [`wrap-single-line-declaration-bodies`]. Wrap `if`/`if`-expression bodies [`wrap-if-statement-bodies`] and `switch` case bodies [`wrap-switch-case-bodies`] onto multiple lines too.
-- House guard-body rule: keep a single-line guard's condition and opening `else {` on one line, but put every non-empty `guard` body on its own indented lines (`guard let pages = value.pagesFlow, !pages.isEmpty else {` then `throw SDUIError.emptyData` then `}` on separate lines). Do not write `guard let x else { return }`.
+- House guard-body rule: keep a single-line guard's condition and opening `else {` on one line, but put every non-empty `guard` body on its own indented lines (see `references/house-rules.md`). Do not write `guard let x else { return }`.
 - Empty braces contain a single space: `init() { }`, never `init() {}` [`space-in-empty-braces`].
 - Single-line closures carry one space inside each brace [`closure-brace-spacing`].
 - One space around infix operators and `->`; no space before a colon, one after; no space inside collection brackets [`infix-operator-spacing`], [`colon-spacing`], [`no-space-inside-collection-brackets`].
-- Keep single-line conditions on one line: `if arguments == [...] {` and `guard let x else {` must not break after the leading keyword. Only conditions that genuinely span multiple lines break after `if`/`guard` and indent continuation by 2 spaces [`multi-line-conditions`]. Multi-line guards put `else` on its own line [`wrap-guard-else`].
+- Keep single-line conditions on one line: `if arguments == [...] {` and `guard let x else {` must not break after the leading keyword. Only conditions that genuinely span multiple lines break after `if`/`guard` and indent continuation by 2 spaces [`multi-line-conditions`]; see `references/house-rules.md`. Multi-line guards put `else` on its own line [`wrap-guard-else`].
 - No semicolons [`no-semicolons`]. Multi-line string literals indent content one level [`indent-multiline-string-literals`].
 - Do not use `#imageLiteral` or `#colorLiteral`.
 
@@ -143,7 +144,7 @@ else {
 - Avoid `@unchecked Sendable`; conform properly, or use `@preconcurrency import` for modules not yet updated [`unchecked-sendable`]. If it is genuinely unavoidable, add an explicit safety justification comment, the rule's lint suppression (`no_unchecked_sendable`), and a follow-up plan to remove it; never silence a concurrency diagnostic merely to make a migration look finished. For all concurrency escape hatches, `zann-swift-concurrency` owns the required invariant/suppression/removal-plan rules.
 - Let the compiler synthesize `Equatable` when all properties are compared [`redundant-equatable-implementation`].
 
-Concurrency and SwiftUI architecture: Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
+Concurrency and SwiftUI architecture: `zann-ios` owns Swift style/language rules; target repository conventions and `zann-architecture` own architecture and state ownership.
 
 ## Patterns and organization
 

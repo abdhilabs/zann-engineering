@@ -25,7 +25,7 @@ Generated from `rules/*.md`; do not edit by hand. Regenerate with
 | [`cifilter-builtins`](../rules/cifilter-builtins.md) | Prefer CIFilter's typed factory methods (via `CIFilterBuiltins`) over the string-based `CIFilter(name:)` initializer and KVO `setValue(_:... |
 | [`closure-brace-spacing`](../rules/closure-brace-spacing.md) | Closures should have a single space or newline inside each brace. |
 | [`colon-spacing`](../rules/colon-spacing.md) | Colons should always be followed by a space, but not preceded by a space. |
-| [`column-width`](../rules/column-width.md) | Each line should have a maximum column width of 100 characters. |
+| [`column-width`](../rules/column-width.md) | Each line should have a maximum column width of 100 characters. **Zann house override: 160 columns — see [house-rules.md](house-rules.md).** |
 | [`complex-callback-block`](../rules/complex-callback-block.md) | Extract complex callback blocks into methods to reduced nestedness. |
 | [`complex-property-observers`](../rules/complex-property-observers.md) | Extract complex property observers into methods. |
 | [`count-where`](../rules/count-where.md) | Prefer using `count(where: { ... |
@@ -46,7 +46,7 @@ Generated from `rules/*.md`; do not edit by hand. Regenerate with
 | [`limit-access-control`](../rules/limit-access-control.md) | Access control should be at the strictest level possible. |
 | [`limit-consecutive-whitespace`](../rules/limit-consecutive-whitespace.md) | Limit consecutive whitespace to one blank line or space, excluding indentation. |
 | [`long-function-declaration`](../rules/long-function-declaration.md) | Separate [long](https://swift.airbnb.tech/#column-width) function declarations with line breaks before each argument label, and before th... |
-| [`long-function-invocation`](../rules/long-function-invocation.md) | [Long](https://swift.airbnb.tech/#column-width) function calls should also break on each argument. |
+| [`long-function-invocation`](../rules/long-function-invocation.md) | [Long](https://swift.airbnb.tech/#column-width) function calls should also break on each argument. **Zann house override: closing paren own line, no trailing comma in call/declaration lists — see [house-rules.md](house-rules.md).** |
 | [`long-ternary-operator-expressions`](../rules/long-ternary-operator-expressions.md) | [Long](https://swift.airbnb.tech/#column-width) ternary operator expressions should wrap before the `?` and before the `:`, putting each... |
 | [`long-typealias`](../rules/long-typealias.md) | [Long](https://swift.airbnb.tech/#column-width) type aliases of protocol compositions should wrap before the `=` and before each individu... |
 | [`mark-types-and-extensions`](../rules/mark-types-and-extensions.md) | Each type and extension which implements a conformance should be preceded by a `MARK` comment. |
@@ -54,7 +54,7 @@ Generated from `rules/*.md`; do not edit by hand. Regenerate with
 | [`modifier-order`](../rules/modifier-order.md) | Use consistent ordering for modifiers. |
 | [`modifiers-on-same-line`](../rules/modifiers-on-same-line.md) | Place modifiers for a declaration on the same line as the rest of the declaration. |
 | [`multi-line-array`](../rules/multi-line-array.md) | Multi-line arrays should have each bracket on a separate line. |
-| [`multi-line-conditions`](../rules/multi-line-conditions.md) | Multi-line conditional statements should break after the leading keyword. |
+| [`multi-line-conditions`](../rules/multi-line-conditions.md) | Multi-line conditional statements should break after the leading keyword. **Zann house clarification: single-line conditions stay inline — see [house-rules.md](house-rules.md).** |
 | [`multi-line-expression-braces`](../rules/multi-line-expression-braces.md) | The opening brace following a multi-line expression should wrap to a new line. |
 | [`name-tuple-elements`](../rules/name-tuple-elements.md) | Name members of tuples for extra clarity. |
 | [`namespace-using-enums`](../rules/namespace-using-enums.md) | Use caseless `enum`s for organizing `public` or `internal` constants and functions into namespaces. |
@@ -127,7 +127,7 @@ Generated from `rules/*.md`; do not edit by hand. Regenerate with
 | [`switch-avoid-default`](../rules/switch-avoid-default.md) | When switching over an enum, generally prefer enumerating all cases rather than using the `default` case. |
 | [`test-suite-access-control`](../rules/test-suite-access-control.md) | In test suites, test cases should be `internal`, and helper methods and properties should be `private`. |
 | [`time-intensive-init`](../rules/time-intensive-init.md) | Avoid performing any meaningful or time-intensive work in `init()`. |
-| [`trailing-commas`](../rules/trailing-commas.md) | Add a trailing comma after the last element of multi-line, multi-element comma-separated lists. |
+| [`trailing-commas`](../rules/trailing-commas.md) | Add a trailing comma after the last element of multi-line, multi-element comma-separated lists. **Zann house override: array/dictionary literals only; never calls/params/tuples — see [house-rules.md](house-rules.md).** |
 | [`trailing-whitespace`](../rules/trailing-whitespace.md) | Trim trailing whitespace in all lines. |
 | [`unchecked-sendable`](../rules/unchecked-sendable.md) | Prefer to avoid using `@unchecked Sendable`. |
 | [`unnecessary-enum-arguments`](../rules/unnecessary-enum-arguments.md) | Omit enum associated values from case statements when all arguments are unlabeled. |
@@ -145,7 +145,7 @@ Generated from `rules/*.md`; do not edit by hand. Regenerate with
 | [`void-type`](../rules/void-type.md) | Avoid using `()` as a type. |
 | [`whitespace-around-braces`](../rules/whitespace-around-braces.md) | Braces should be surrounded by a single whitespace character (either a space, or a newline) on each side. |
 | [`whitespace-around-comment-delimiters`](../rules/whitespace-around-comment-delimiters.md) | Include spaces or newlines before and after comment delimiters (`//`, `///`, `/*`, and `*/`) |
-| [`wrap-guard-else`](../rules/wrap-guard-else.md) | Add a line break before the `else` keyword in a multi-line guard statement. |
+| [`wrap-guard-else`](../rules/wrap-guard-else.md) | Add a line break before the `else` keyword in a multi-line guard statement. **Zann house addition: non-empty guard bodies are multi-line — see [house-rules.md](house-rules.md).** |
 | [`wrap-if-statement-bodies`](../rules/wrap-if-statement-bodies.md) | Wrap `if` statement and `if` expression bodies onto multiple lines. |
 | [`wrap-multiline-conditional-assignment`](../rules/wrap-multiline-conditional-assignment.md) | Add a line break after the assignment operator (`=`) before an `if` or `switch` expression, and indent the following `if` / `switch` expr... |
 | [`wrap-single-line-declaration-bodies`](../rules/wrap-single-line-declaration-bodies.md) | Wrap function and property bodies onto multiple lines. |

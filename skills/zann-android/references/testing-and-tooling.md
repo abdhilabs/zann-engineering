@@ -39,8 +39,10 @@ not declare.
 - Run the repository's configured formatter/linter (ktlint/detekt/Android lint/Metalava or API dump
   tasks if present) and fix real issues; do not reformat untouched code or add suppressions without
   a comment and removal plan. Formatting/line length comes from `.editorconfig`/ktlint/detekt
-  configuration — run the declared `ktlintCheck`/`detekt` tasks where present instead of assuming a
-  house width. `@Suppress`/detekt baseline entries need the same justification as code changes.
+  configuration (Zann default 160 columns when none exists) — run the declared `ktlintCheck`/`detekt`
+  tasks where present. `scripts/check-style.sh` checks the mechanical width/tab/whitespace/EOF
+  subset for `.kt`/`.kts` files. `@Suppress`/detekt baseline entries need the same justification as
+  code changes.
 - Android lint checks manifest/API/resource issues; treat new release-blocking lint errors as
   defects. Unit tests plus lint are not device proof.
 

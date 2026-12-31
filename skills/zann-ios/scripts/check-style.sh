@@ -2,8 +2,12 @@
 # zann-ios mechanical style check for Swift sources.
 # Checks: line width (160 display columns; wide CJK/emoji = 2, ZWJ/modifier
 # sequences joined, tabs = 4; terminal-width approximation), CRLF line
-# endings, trailing whitespace, tabs in indentation, final newline. Requires python3.
-# Indentation check flags tabs only; 2-space indent levels are left to the repo formatter.
+# endings, trailing whitespace, tabs in indentation, final newline,
+# one-line function/initializer/subscript/computed-property bodies,
+# one-line guard bodies, and trailing commas in parenthesized call/parameter
+# lists. Requires python3.
+# Heuristic line checks skip comments and multiline strings; 2-space indent
+# levels and full Swift syntax remain the repo formatter's job.
 # Usage: check-style.sh <file-or-dir>...
 set -uo pipefail
 
@@ -38,6 +42,7 @@ if [[ ${#targets[@]} -eq 0 ]]; then
 fi
 
 python3 - "$MAX_WIDTH" "${targets[@]}" <<'PY'
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -80,7 +85,24 @@ for name in files:
     lines = normalized.split("\n")
     if normalized.endswith("\n"):
         lines.pop()
-    for number, line in enumerate(lines, start=1):
+    attributes = (
+        r"@[\w.]+(?:\([^)]*\))?|public|private|internal|fileprivate|open|final|static|class|"
+        r"override|mutating|nonmutating|convenience|required|dynamic|lazy|weak|unowned|indirect"
+    )
+    declaration_body = re.compile(
+        rf"^\s*(?:(?:{attributes})\s+)*(?:func|init|subscript)\b[^{{}}]*\{{[^{{}}]*\S[^{{}}]*\}}\s*$"
+    )
+    property_body = re.compile(
+        rf"^\s*(?:(?:{attributes})\s+)*(?:var|let)\b[^={{}}]*\{{[^{{}}]*\S[^{{}}]*\}}\s*$"
+    )
+    guard_body = re.compile(r"^\s*guard\b.*\belse\s*\{[^{}]*\S[^{}]*\}\s*$")
+
+    def scrub_literals(code):
+        return re.sub(r'"(?:\\.|[^"\\])*"', '""', code)
+
+    in_multiline_string = False
+    for index, line in enumerate(lines):
+        number = index + 1
         width = display_width(line)
         if width > max_width:
             findings.append(f"{name}:{number}: line is {width} columns (>{max_width})")
@@ -89,6 +111,28 @@ for name in files:
         indent = line[: len(line) - len(line.lstrip(" \t"))]
         if "\t" in indent:
             findings.append(f"{name}:{number}: tab indentation (use 2 spaces)")
+        if line.count('"""') % 2 == 1:
+            in_multiline_string = not in_multiline_string
+            continue
+        if in_multiline_string or line.lstrip().startswith("//"):
+            continue
+        code = scrub_literals(line)
+        if declaration_body.search(code) or property_body.search(code):
+            findings.append(f"{name}:{number}: wrap declaration body onto multiple lines")
+        if guard_body.search(code):
+            findings.append(f"{name}:{number}: wrap guard body onto multiple lines")
+        if re.search(r",\s*\)", code):
+            findings.append(f"{name}:{number}: trailing comma in call/parameter list")
+        if code.rstrip().endswith(","):
+            next_index = index + 1
+            while next_index < len(lines) and not lines[next_index].strip():
+                next_index += 1
+            if next_index < len(lines):
+                next_code = scrub_literals(lines[next_index]).lstrip()
+                if next_code.startswith(")"):
+                    findings.append(
+                        f"{name}:{number}: trailing comma before closing parenthesis"
+                    )
     if normalized and not normalized.endswith("\n"):
         findings.append(f"{name}: missing newline at end of file")
 

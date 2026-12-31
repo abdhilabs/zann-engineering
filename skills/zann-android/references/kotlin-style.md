@@ -1,9 +1,11 @@
 # Kotlin style and language rules
 
 Use 4-space indentation, LF endings, no tabs, and a trailing newline. Line length follows the
-repository's `.editorconfig`/ktlint/detekt/IDE formatter configuration; if no config exists, match
-neighboring files rather than introducing a new limit. Verify enforcement with the project's
-declared formatter tasks; do not reformat unrelated code.
+repository's `.editorconfig`/ktlint/detekt/IDE formatter configuration; if no config exists, use
+Zann's 160-display-column default (wide CJK/emoji count 2; ZWJ/modifier emoji sequences count once;
+inline tabs count 4). Verify enforcement with the project's declared formatter tasks; do not
+reformat unrelated code. `scripts/check-style.sh` checks the mechanical width/tab/whitespace/EOF
+subset.
 
 ## Naming and declarations
 

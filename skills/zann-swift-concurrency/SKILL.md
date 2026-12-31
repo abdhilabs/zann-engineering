@@ -8,10 +8,7 @@ description: Use when writing, reviewing, or fixing Swift concurrency.
 Router for Swift Concurrency work.
 
 Target repository conventions and `zann-architecture` own architecture and state ownership;
-`zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout,
-and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and
-cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow,
-persistence/background, resources/accessibility, testing, security, and performance technique.
+`zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics.
 
 Swift concurrency scheduling and APIs differ across platforms; verify watchOS/tvOS/visionOS
 scheduler and framework behavior rather than assuming iOS/macOS defaults. Availability numbers in

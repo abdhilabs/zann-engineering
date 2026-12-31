@@ -18,7 +18,8 @@ step.
 
 ## Review
 
-Follow `zann-review`: inspect the diff, verify behavior and scope, check architecture, run tests, and
-report findings with residual risk and next step.
+Follow `zann-review`: pin the fixed point, collect Standards sources and the spec, run the
+Standards and Spec passes in parallel, report them side by side without reranking, verify tests and
+the diff, and keep the review pending until the user asks to apply fixes or publish.
 
 Use the target repository's conventions before these defaults.

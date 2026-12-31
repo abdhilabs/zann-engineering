@@ -7,7 +7,7 @@ description: Use when writing, reviewing, or fixing Android code.
 
 Router for Kotlin/Android platform work.
 
-Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-ios` owns Swift style/language rules; `zann-swiftui` owns SwiftUI view, navigation, layout, and availability technique; `zann-swift-concurrency` owns isolation, Sendable, task lifetime, and cancellation semantics; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
+Target repository conventions and `zann-architecture` own architecture and state ownership; `zann-android` owns Kotlin/Android language, UI, lifecycle, coroutines/Flow, persistence/background, resources/accessibility, testing, security, and performance technique.
 
 Defaults target Android phones and tablets; Wear OS, Android TV, Auto, and desktop form factors differ in lifecycle, input, layout, and APIs and need platform verification before applying these rules. API-level notes in references are Android SDK values; verify them against the module's
 `build.gradle.kts` (`minSdk`/`targetSdk`) and the version catalog (libraries/BOM/AGP/Kotlin) before
@@ -19,7 +19,7 @@ applying.
 2. Apply the target repository's architecture and the ownership decision from `zann-architecture`; preserve existing DI, navigation, and module conventions.
 3. State the exact gap or requirement; choose the smallest correct change that preserves behavior.
 4. Read only the task-routed reference below; where present, use its WRONG/RIGHT examples to shape the change.
-5. Verify with focused tests and the relevant Gradle task/lint, then `git diff --check`; report device/emulator or release checks that were not run.
+5. Verify with focused tests and the relevant Gradle task/lint, the mechanical style checker where useful (`bash <skills-dir>/zann-android/scripts/check-style.sh <files-or-dirs>`), and `git diff --check`; report device/emulator or release checks that were not run.
 
 ## Route by task
 
