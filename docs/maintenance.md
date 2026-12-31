@@ -91,6 +91,11 @@ the same router/reference/self-scope checks as the other reference skills.
 `skills/zann-review/` is a process skill; structural tests check its frontmatter and reference
 links, not its prose behavior. Review the two-axis contract manually when changing it.
 
+`skills/zann-ios/references/api-design.md` is hand-maintained; keep its boundaries deliberate:
+it owns declaration-level API shape and annotations, `zann-swiftui` owns OS/feature availability
+gating technique, and `zann-swift-concurrency` owns isolation/cancellation semantics. Update all
+three when a boundary moves, and review prose manually since tests only check structure/links.
+
 ## Verification
 
 Run the installer test after changing the installer, the instruction template, or skill layout:

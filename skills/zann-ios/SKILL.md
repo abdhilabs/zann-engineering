@@ -94,7 +94,7 @@ defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 160
 - Event handlers are past-tense sentences: `didTapBookButton()` [`past-tense-events`].
 - No Objective-C-style acronym prefixes [`avoid-class-prefixes`]; do not prefix types with the module name — the module already namespaces them.
 - Name values for their role, not their type: `birthDate`, not `birthDateString`; `greeting`, not `greetingString`. Put the general concept before the qualifier: `titleMarginRight`.
-- Noun protocols describe what something is (`Creature`); capability protocols end in `-able`/`-ible` (`Sendable`).
+- Noun protocols describe what something is (`Creature`); capability protocols use a consistent capability suffix such as `-able`/`-ible`/`-ing` (`Sendable`, `ProgressReporting`).
 - Avoid `Controller` except for real view controllers; prefer `Manager`, `Service`, or a domain noun.
 - Name tuple members; beyond roughly three fields, make a struct [`name-tuple-elements`].
 - Descriptive generic parameter names (`Element`, `Key`) where helpful; short conventional names such as `T` are fine for simple helpers.
@@ -104,9 +104,14 @@ defaults write com.apple.dt.Xcode DVTTextPageGuideLocation -int 160
 
 For new or renamed APIs, argument labels, method pairs, API surface choices, and documentation
 comments, read `references/api-design.md`: optimize for clarity at the call site, name by role not
-type, use labels that complete the phrase, distinguish mutating/non-mutating operations
-(`sort`/`sorted`, `stripNewlines`/`strippingNewlines`, `union`/`formUnion`), default to `internal`
-access, and keep `///` DocC documentation synced for every declaration.
+type, use labels that complete the phrase, distinguish mutating-first/non-mutating pairs
+(`sort`/`sorted`, `stripNewlines`/`strippingNewlines`, `formUnion`/`union`), choose the strictest
+access that compiles (`private` over `fileprivate`, `public` only for intended client API), and
+document declarations you add or change with `///` DocC comments for public/open API while keeping
+existing docs synced (preserving the `doc-comments-before-declarations` exceptions for directives,
+grouped-block comments, and local helpers). For OS/feature availability gating see `zann-swiftui`;
+for isolation/cancellation semantics see `zann-swift-concurrency`; this reference owns
+declaration-level API shape and annotations.
 
 ## General Swift style
 
