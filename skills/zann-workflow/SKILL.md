@@ -25,8 +25,8 @@ Request an independent read-only review using the project's configured review ch
 reviewer, fix every blocking/high finding, and re-review until it passes before committing and
 pushing.
 
-Keep the contract and examples as small as the requirement allows: omit a `Non-goals` section
-unless requested (state exclusions inline where they affect behavior), use the application's
+Keep the contract and examples as small as the requirement allows: state concrete constraints and
+exclusions inline where they affect behavior, use the application's
 canonical mechanism in examples (for example localization keys rather than new-client-only raw
 text), and remove speculative option grammar (positional arguments, format objects) when the user
 asks to simplify. Reconcile proposal wording with the final implementation (context source,
